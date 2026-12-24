@@ -839,6 +839,6 @@ actions.setup = (a) => {
 };
 actions.rules = () =>
   modal(
-    "Serbest ortam · 2.1",
+    "Serbest ortam · 2.2",
     `<p>Bir atomu veya hazır molekülü ekle. Konum seçerek bırak ile tek kopyayı istediğin yere koy. Bir parçacığı sürükle ya da Düzenle bölümünden seçip tuvale odaklanarak ok tuşlarıyla taşı. 3B görünümde arka planı sürükleyerek kabı döndür.</p><p>Isı arttıkça ortalama hareket hızlanır. Zıt yükler birbirini çeker, aynı işaretli yükler birbirini iter. Bir çizgi bir ortak elektron çiftini temsil eder. Noktalar öğretim simgesidir, elektron yörüngeleri veya kesin konumlar değildir.</p><h3>Desteklenen net dönüşümler</h3>${rules.map((r) => "<span>" + r.label + (r.heat ? " · Isıtılmış ortam" : "") + "</span>").join("")}<p>Isıtılmış örnekler için kullanılan 300 °C eşiği yalnızca simülasyon kontrolüdür. Gerçek tutuşma sıcaklığı veya deney tarifi değildir. Bir çarpışmada tüm gereken maddeler kapta varsa net dönüşüm uygulanır. Ara basamaklar, hız, enerji dengesi ve nükleer bozunma hesaplanmaz. Diğer yapılar hareket eder ancak ürün tahmini yapılmaz.</p><p>En fazla ${LIMIT} atom. Ortam otomatik kaydedilir. Eski kayıtlarını da kullanabilirsin.</p>`,
   );

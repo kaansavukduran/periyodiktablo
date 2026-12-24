@@ -1,4 +1,13 @@
-# Periyodik Tablo 2.1
+# Periyodik Tablo 2.2
+
+[Renkler ne anlatıyor?](https://kaansavukduran.github.io/periyodiktablo/#/tablo/renkler) · [TYT Kimya](https://kaansavukduran.github.io/periyodiktablo/#/tyt) · [TYT-AYT Kimya](https://kaansavukduran.github.io/periyodiktablo/#/tyt-ayt)
+
+**Tablo** altındaki on renkten birini seç. Kısa tanımı, bu sınıfı bilmenin ne işe yaradığını ve örnek elementi incele. **Tabloda göster** ile sınıfın üyelerini bul. [Element aileleri](https://kaansavukduran.github.io/periyodiktablo/#/tyt/11) dersinde Na⁺, Ca²⁺ ve Al³⁺ arasında geçiş yaparak klorür sayısının neden değiştiğini gör.
+
+**TYT Kimya** 9 ünitede 40 ders içerir. **TYT-AYT Kimya** aynı ilerlemeyi kullanır ve 10 ünitede 47 ileri ders ekler. İstersen [doğrudan AYT’ye geç](https://kaansavukduran.github.io/periyodiktablo/#/tyt-ayt/41). Her derste konuyu oku, çözümlü örneği incele ve soruyu çöz. Doğru cevap dersi tamamlar. Telefonda **Konular**, bilgisayarda **Konu ara** ile istediğin başlığa ulaşabilirsin.
+
+**Deneme** ile TYT için 7, AYT için 13 soru çöz. İlk denemeler derslerdeki 87 sorudan farklı 20 soru içerir. Sonraki turlarda ilgili bölümün soru havuzu karıştırılır. Her yanlış 0,25 net düşürür. Sonuçlarda sorunun üzerine dokunarak açıklamayı aç. **Tekrar** ile yanlış ve boş sorularına dön. Deneme sonuçların ve ders ilerlemen tarayıcıda ve indirdiğin yedekte saklanır. Devam eden deneme pencere kapandığında sona erer.
+
 
 [Formül atölyesine gir](https://kaansavukduran.github.io/periyodiktablo/#/sandbox/formul) · [Bir oksijen daha](https://kaansavukduran.github.io/periyodiktablo/#/temel/34)
 
@@ -51,6 +60,7 @@ npx playwright install chromium
 SITE=http://127.0.0.1:4173/ OFFLINE=1 npm run check:browser
 SITE=http://127.0.0.1:4173/ npm run check:free
 SITE=http://127.0.0.1:4173/ npm run check:learn
+SITE=http://127.0.0.1:4173/ npm run check:exam
 ```
 
 Yüklü bir Chromium kullanmak için `CHROMIUM` değişkenine çalıştırılabilir dosya yolunu ver. `SHOTS=1` seçeneği Linux'ta /tmp dizinine görüntü kaydeder. Derleme, göreli varlık adresleri ve hash tabanlı bağlantılar kullanır. main dalına gelen değişiklikler GitHub Actions testlerinden sonra Pages'e yayımlanır.

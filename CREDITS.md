@@ -8,6 +8,8 @@
 
 ## Bilimsel notlar
 
+- [MEB Talim ve Terbiye Kurulu Başkanlığı, 2027 YKS konu ve kazanımları](https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf) belgesinin kimya bölümü ünite sıralaması için kullanıldı. TYT ve AYT ayrımı ile derslere bölünmesi çalışma önerisidir. Sorular ve örnekler uygulama için yazıldı. Deneme netleri yalnızca o turdaki cevaplara dayanır.
+
 - Yerleşim 18 sütunlu kısa gösterimdir. Lantanitler ve aktinitler kendi dizilerindeki sırayla tanımlanır. Yarı metal sınıflandırması kaynaklara göre değişebilir. Sınıflar ve bağ örnekleri genel eğilimleri anlatır.
 - Standart ağırlıkların bir bölümü yuvarlanmıştır. [CIAAW standart atom ağırlıkları](https://ciaaw.org/atomic-weights.htm) daha ayrıntılı bilgi sağlar. Nötron sayısı belirli bir örnek izotop üzerinden hesaplanır. Geçiş metali iyonları için katmanlar yaklaşık gösterilir.
 - [NIST Chemistry WebBook · Su](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4) ve [IAPWS](https://iapws.org/) suyun faz verilerini incelemek için başvuru kaynaklarıdır. Şemada 0,5 / 1 / 2 atm için yaklaşık 81,6 / 100 / 120,6 °C kullanılır. Donma noktası bu aralıkta 0 °C kabul edilir. Gaz modeli bir mol için ideal gaz yasasını kullanır.

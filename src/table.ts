@@ -1,4 +1,5 @@
 import { clues } from "./clues.ts";
+import { families } from "./families.ts";
 import { nuclearPanel } from "./compare.ts";
 import { elements, cats, review, type Progress } from "./core.ts";
 import {
@@ -45,6 +46,28 @@ const category = (e: El) =>
     : [6, 7].includes(e.cat) && e.z < 117
       ? " · Ametal"
       : "");
+function familyText(i: number) {
+  const f = families[i];
+  return `<small>${f.where}</small><p>${f.fact}</p><p>${f.use}</p><p>${f.extra}</p>`;
+}
+function familyGuide() {
+  return `<section class="families"><h2 tabindex="-1">Renkler ne anlatıyor?</h2>
+ <p>Tablo proton sayısına göre sıralanır. Dış elektronların düzeni belirli aralıklarla tekrar eder. Bu yüzden aynı sütundaki elementler çoğu zaman benzer bağlar kurar.</p>
+ <p>Renkler benzer özellikleri bir araya getirir. Bir renk birkaç sütunu kapsayabilir. Bir renge bakarak elementin elektriği iletip iletmeyeceğini veya nasıl bağ kuracağını tahmin edebilirsin. Elektron alıp veren atom yük kazanır. Buna <b>iyon</b> denir.</p>
+ <div class="familyRows">${families.map((f, i) => `<details id="family${i}" ${filter === i ? "open" : ""} style="--family:${colors[i]}"><summary><b>${cats[i]} ${icon("down")}</b>${f.fact}</summary><small>${f.where}</small><p>${f.use}</p><p>${f.extra}</p><div class="stackRow">${btn("Tabloda göster", "showClass:" + i, "link")}${btn(elements[f.example - 1].name + " örneği", "element:" + f.example, "neutral")}</div></details>`).join("")}</div>
+ <small>Bu renkler genel eğilimleri gösterir. Çok ağır ve kısa ömürlü elementlerin bazı özellikleri tahmine dayanır.</small>${btn("TYT · Element ailelerini çalış " + icon("next"), "go:/tyt/11", "link")}</section>`;
+}
+actions.showClass = (a) => {
+  filter = +a;
+  query = "";
+  mode = "grid";
+  sel = families[filter].example;
+  update();
+  $("#results").scrollIntoView({ block: "start" });
+  const box = $(".tableScroll"),
+    cell = box.querySelector<HTMLElement>(".cell.selected");
+  if (cell) box.scrollTop = cell.offsetTop - box.clientHeight / 2;
+};
 export function elementDetail(e: El, lesson = false) {
   let unstable = e.z > 83 || [43, 61].includes(e.z);
   return `<div class="flow elementInfo" style="--tint:${colors[e.cat]}"><div class="detailHead"><div class="tile"><small>${e.z}</small><b>${e.s}</b></div><div><h2>${e.name}</h2><strong>${category(e)}</strong><p>${pos(e)}</p></div></div>
@@ -61,7 +84,7 @@ export function elementDetail(e: El, lesson = false) {
   ]
     .map(([l, x]) => `<div><small>${l}</small><strong>${x}</strong></div>`)
     .join("")}</div>
-${nuclearPanel(e.z, e.iso - e.z, e.z)}<p>${e.use}</p><p>${["Bir elektron vererek +1 yüklü iyon oluşturabilir.", "İki elektron vererek +2 yüklü iyon oluşturabilir.", "Metalik bağlar kurar. Birçok geçiş metali farklı yüklerde iyon oluşturabilir.", "Katı hâldeki metal yapısında metalik bağ görülür.", "Genellikle elektron paylaşarak bağ kurar.", "Birçok bileşiğinde elektron paylaşarak kovalent bağ kurar.", "Genellikle bir elektron alabilir ya da bir ortak bağ kurabilir.", "Soy gazlar genellikle tek atom hâlinde bulunur.", "Bileşiklerinde +3 yükü yaygındır.", "Radyoaktiftir. Bazı üyeleri farklı yüklerde iyonlar oluşturur."][e.cat]}${e.z >= 104 ? " Süper ağır elementlerde sınıf ve elektron düzeni gibi bilgiler tahmine dayanabilir." : e.s === "Po" ? " Polonyumun sınıflandırması kaynağa göre değişir." : ""}</p>
+<details class="classDetail"><summary>${cats[e.cat]} ne demek?</summary>${familyText(e.cat)}</details>${nuclearPanel(e.z, e.iso - e.z, e.z)}<p>${e.use}</p><p>${["Bir elektron vererek +1 yüklü iyon oluşturabilir.", "İki elektron vererek +2 yüklü iyon oluşturabilir.", "Metalik bağlar kurar. Birçok geçiş metali farklı yüklerde iyon oluşturabilir.", "Katı hâldeki metal yapısında metalik bağ görülür.", "Genellikle elektron paylaşarak bağ kurar.", "Birçok bileşiğinde elektron paylaşarak kovalent bağ kurar.", "Genellikle bir elektron alabilir ya da bir ortak bağ kurabilir.", "Soy gazlar genellikle tek atom hâlinde bulunur.", "Bileşiklerinde +3 yükü yaygındır.", "Radyoaktiftir. Bazı üyeleri farklı yüklerde iyonlar oluşturur."][e.cat]}${e.z >= 104 ? " Süper ağır elementlerde sınıf ve elektron düzeni gibi bilgiler tahmine dayanabilir." : e.s === "Po" ? " Polonyumun sınıflandırması kaynağa göre değişir." : ""}</p>
 <div class="stackRow">${lesson ? btn("Tabloda bul", "go:/tablo/" + e.z, "primary") : btn("Atomu incele", "inspect:" + e.z, "neutral")}${btn("Ezberle", "train:" + e.z, "neutral")}${btn("Sandbox’a ekle", "addLab:" + e.s, "neutral")}</div></div>`;
 }
 actions.inspect = (z) => {
@@ -97,8 +120,9 @@ function matches(e: El) {
       String(e.z) === q)
   );
 }
-function overview() {
-  return `<div class="overview"><svg aria-hidden="true" viewBox="0 0 216 111">${elements.map((e) => `<rect x="${(e.col - 1) * 12 + 1}" y="${(e.row - 1) * 12 + 1}" width="10" height="10" rx="1.6" fill="${colors[e.cat]}"/>`).join("")}<rect id="viewport" width="72" height="110" x="1" y="0" fill="#ffffff14" stroke="#fff" stroke-width="2"/></svg><div>${btn("1–6", "jump:0", "neutral", "İlk gruplara git")}${btn("7–12", "jump:6", "neutral", "Orta gruplara git")}${btn("13–18", "jump:12", "neutral", "Son gruplara git")}</div></div>`;
+function overview(study: boolean) {
+  const map = `<svg aria-hidden="true" viewBox="0 0 216 111">${elements.map((e) => `<rect x="${(e.col - 1) * 12 + 1}" y="${(e.row - 1) * 12 + 1}" width="10" height="10" rx="1.6" fill="${colors[e.cat]}"/>`).join("")}<rect id="viewport" width="72" height="110" x="1" y="0" fill="#ffffff14" stroke="#fff" stroke-width="2"/></svg>`;
+  return `<div class="overview">${study ? map : btn(map + "Renkleri öğren", "go:/tablo/renkler", "miniFamily", "Renkler ne anlatıyor?")}<div>${btn("1–6", "jump:0", "neutral", "İlk gruplara git")}${btn("7–12", "jump:6", "neutral", "Orta gruplara git")}${btn("13–18", "jump:12", "neutral", "Son gruplara git")}</div></div>`;
 }
 actions.jump = (a) => {
   const box = $(".tableScroll");
@@ -182,7 +206,7 @@ function spotlight(e: El) {
 }
 function grid(hide = false, only = 0) {
   return (
-    overview() +
+    overview(hide) +
     `<div class="tableScroll" tabindex="0" role="region" aria-label="Periyodik tablo. Yatay kaydırarak tüm grupları gör."><div class="periodic" style="--size:${size}px">
 ${hide ? "" : '<div id="spotlight"></div>'}
 ${Array.from({ length: 18 }, (_, i) => `<b style="grid-row:1;grid-column:${i + 2}">${i + 1}</b>`).join("")}
@@ -242,8 +266,8 @@ function scrollTable() {
   box.onscroll = sync;
   sync();
   const target =
-    sel && !query
-      ? $(".selected")
+    sel && !query && matches(elements[sel - 1])
+      ? $(".cell.selected")
       : query || filter >= 0
         ? $(".cell:not(.dim)")
         : null;
@@ -257,7 +281,11 @@ function redraw() {
 }
 export function table(arg: string) {
   if (arg === "calis") mode = "study";
-  else if (+arg && elements[+arg - 1]) {
+  else if (arg === "renkler") {
+    mode = "grid";
+    filter = -1;
+    query = "";
+  } else if (+arg && elements[+arg - 1]) {
     sel = +arg;
     query = "";
     filter = -1;
@@ -268,7 +296,7 @@ ${
   mode === "study"
     ? '<div id="study"></div>'
     : `<div class="bar"><input id="search" type="search" aria-label="Element ara" placeholder="Ad, simge, sayı" value="${esc(query)}">${select("category", "Element sınıfı", ["Tüm sınıflar", ...cats], filter + 1)}${mode === "grid" ? `<div class="stackRow">${ic("minus", "size:-1", "Küçült")}${ic("plus", "size:1", "Büyüt")}</div>` : ""}</div>
-<div id="results">${results()}</div><div class="legend">${cats.map((c, i) => btn(`<i style="background:${colors[i]}"></i>${c}`, "filter:" + i, filter === i ? "on" : "")).join("")}</div><small>Yatay sıralar periyot, dikey sütunlar gruptur. * Lantanitler ve ** aktinitler altta gösterilir. ${mode === "grid" ? "Kaydırarak ve + ile büyüterek incele." : ""}</small>`
+${filter >= 0 ? `<div class="classHint" style="--family:${colors[filter]}"><b>${cats[filter]}</b> · ${families[filter].fact} ${btn("Ne işe yarar?", "readFamily:" + filter, "link")}</div>` : ""}<div id="results">${results()}</div><div class="legend">${cats.map((c, i) => btn(`<i style="background:${colors[i]}"></i>${c}`, "filter:" + i, filter === i ? "on" : "")).join("")}</div><small>Yatay sıralar periyot, dikey sütunlar gruptur. * Lantanitler ve ** aktinitler altta gösterilir. ${mode === "grid" ? "Kaydırarak ve + ile büyüterek incele." : ""}</small>${familyGuide()}`
 }</div>`;
 }
 export function tableInit(arg: string) {
@@ -309,9 +337,16 @@ actions.clear = () => {
   query = "";
   update();
 };
+actions.readFamily = (a) => {
+  const el = $<HTMLDetailsElement>("#family" + a);
+  el.open = true;
+  el.scrollIntoView({ block: "center" });
+  el.querySelector("summary")!.focus({ preventScroll: true });
+};
 actions.filter = (a, t) => {
   filter = filter === +a && t !== main ? -1 : +a;
   update();
+  if (t !== main && filter >= 0) actions.readFamily(a, main);
 };
 let set = -1,
   game = 0,

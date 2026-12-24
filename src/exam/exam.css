@@ -1,0 +1,572 @@
+header nav {
+  gap: clamp(10px, 1.5vw, 30px);
+}
+header nav a {
+  gap: 7px;
+}
+@media (max-width: 1180px) {
+  header {
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    padding-inline: 12px;
+  }
+  header nav {
+    justify-content: space-evenly;
+    gap: 6px;
+  }
+  header nav a {
+    padding-inline: 2px;
+    font-size: 0.89rem;
+  }
+  header .brand {
+    font-size: 0;
+  }
+}
+@media (max-width: 820px) {
+  header .brand,
+  header .extra button:first-child,
+  header .full {
+    display: none;
+  }
+  header {
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    padding: 0 4px;
+  }
+  header nav {
+    justify-content: space-around;
+    gap: 0;
+  }
+  header nav a {
+    font-size: clamp(0.72rem, 3vw, 0.86rem);
+    padding-inline: 2px;
+    min-width: 44px;
+  }
+  header nav a span {
+    text-wrap: balance;
+  }
+  header .extra button {
+    width: 44px;
+  }
+}
+@media (max-width: 535px) {
+  header nav a:nth-child(2) {
+    max-width: 6.2em;
+  }
+  header nav a:nth-child(3) {
+    max-width: 4.1em;
+  }
+  header nav a:nth-child(4) {
+    max-width: 5em;
+  }
+}
+header nav .shortName {
+  display: none;
+}
+@media (max-width: 364px) {
+  header nav .longName {
+    display: none;
+  }
+  header nav .shortName {
+    display: inline;
+  }
+}
+.exam {
+  max-width: 1210px;
+  padding: 22px clamp(20px, 4vw, 52px) 56px;
+  margin-inline: auto;
+}
+.xTop,
+.xTop > div,
+.xProgress,
+.xFoot,
+.xPhases,
+.xSwitch,
+.xAnswers button {
+  display: flex;
+  align-items: center;
+}
+.xTop,
+.xFoot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.xTop > div {
+  gap: 6px;
+}
+.xTop .square {
+  color: var(--muted);
+}
+.xTop h1 {
+  font-size: 1.75rem;
+}
+.xIndex {
+  display: none;
+}
+.xProgress {
+  gap: 16px;
+  padding: 8px 0 15px;
+  font-size: 0.88rem;
+  color: var(--body);
+  border-bottom: 1px solid var(--rule);
+}
+.xProgress progress {
+  flex: 1;
+  height: 7px;
+  border: 0;
+  min-width: 0;
+  background: var(--rule);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.xProgress progress::-webkit-progress-bar {
+  background: var(--rule);
+}
+.xProgress progress::-webkit-progress-value {
+  background: var(--orange);
+}
+.xPhases {
+  gap: 6px;
+  margin-top: 14px;
+}
+.xPhases button {
+  color: var(--body);
+  border: 1px solid var(--rule);
+}
+.xPhases .active {
+  background: #fd7c3b14;
+  color: var(--orange);
+  border-color: #9a573c;
+}
+.xLayout {
+  display: grid;
+  grid-template-columns: clamp(270px, 29%, 345px) minmax(0, 1fr);
+  gap: clamp(30px, 4vw, 68px);
+  align-items: start;
+  margin-top: 20px;
+}
+.xRail {
+  position: sticky;
+  top: calc(var(--nav) + 16px);
+  max-height: calc(100dvh - var(--nav) - 28px);
+  overflow: auto;
+  border-right: 1px solid var(--rule);
+  padding-right: 20px;
+}
+.xRail .bar {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+.xUnit summary {
+  display: grid;
+  grid-template-columns: 20px 1fr auto 15px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  padding-block: 14px;
+}
+.xUnit summary::-webkit-details-marker {
+  display: none;
+}
+.xUnit summary span,
+.xUnit summary small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.xUnit summary b {
+  font-weight: 590;
+}
+.xUnit summary .icon {
+  width: 15px;
+}
+.xUnit[open] summary .icon {
+  transform: rotate(180deg);
+}
+.xUnit[open] {
+  padding-bottom: 8px;
+}
+.xTopic {
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  font-size: 0.87rem;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--body);
+  padding: 8px;
+  gap: 12px;
+}
+.xTopic span,
+.xAnswers span,
+.xExample b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 1px solid var(--rule);
+  font-size: 0.8rem;
+}
+.xTopic.finished span {
+  color: var(--ok);
+}
+.xTopic.isCurrent {
+  color: var(--orange);
+  background: #ff824914;
+}
+.xTopic.isCurrent span {
+  border-color: currentColor;
+}
+.xTopic .icon {
+  width: 16px;
+}
+#xLesson {
+  scroll-margin-top: calc(var(--nav) + 16px);
+  min-width: 0;
+  padding-top: 8px;
+  max-width: 760px;
+  overflow-wrap: anywhere;
+}
+#xLesson h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.22rem);
+  margin: 6px 0 14px;
+  outline: none;
+}
+#xLesson > small {
+  font-weight: 600;
+  color: var(--orange);
+}
+#xLesson .tabs {
+  gap: 28px;
+}
+.xReading {
+  display: grid;
+  gap: 18px;
+  padding-block: 20px;
+}
+.xReading p,
+.xExample p {
+  font-size: 1.035rem;
+  line-height: 1.65;
+  color: #e0e1e9;
+}
+.xReading h3 {
+  font-size: 1.18rem;
+  line-height: 1.46;
+}
+.xReading .link {
+  text-align: left;
+  justify-self: start;
+}
+.xFig {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  align-items: center;
+  padding: 10px 24px 10px 10px;
+  gap: 20px;
+}
+.xIllustration {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.xIllustration svg {
+  height: 174px;
+  min-height: 0;
+  width: 100%;
+}
+.xIllustration > b {
+  font-size: 2.25rem;
+}
+.xSwitch {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.xSwitch button {
+  min-width: 44px;
+  background: #faf5eb;
+  border-color: #c2b7a4;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  min-height: 44px;
+}
+.xSwitch .chosen {
+  background: #343543;
+  color: white;
+  border-color: #343543;
+}
+.xSwitch .chosen:hover:not(:disabled) {
+  background: #474553;
+}
+.xFig p {
+  margin-top: 10px;
+  color: #4b4744;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.xExample {
+  display: grid;
+  gap: 24px;
+}
+.xExample > div {
+  display: flex;
+  align-items: start;
+  gap: 14px;
+}
+.xExample b {
+  background: var(--input);
+  color: var(--orange);
+  margin-top: 2px;
+}
+.xAnswers {
+  display: grid;
+  gap: 8px;
+}
+.xAnswers button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.xAnswers button span {
+  border-color: #777d89;
+}
+.xAnswers .on,
+.xAnswers .on span {
+  border-color: var(--orange);
+}
+.xAnswers .good,
+.xAnswers .bad {
+  opacity: 1;
+}
+.xAnswers .good .icon {
+  margin-left: auto;
+}
+.xWhy {
+  scroll-margin-bottom: 85px;
+}
+.xFoot {
+  border-top: 1px solid var(--rule);
+  padding-block: 16px;
+}
+.xFoot .primary {
+  margin-left: auto;
+}
+.classHint {
+  color: var(--body);
+  font-size: 0.91rem;
+  border-left: 3px solid var(--family);
+  padding-left: 14px;
+}
+.classHint b,
+.familyRows summary b {
+  color: var(--family);
+}
+.classHint button {
+  margin-left: 6px;
+}
+.overview button.miniFamily {
+  width: min(35%, 160px);
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 0;
+  color: var(--orange);
+  font-size: 0.76rem;
+}
+.overview .miniFamily svg {
+  width: 100%;
+}
+.families,
+#results,
+.familyRows details {
+  scroll-margin-top: calc(var(--nav) + 12px);
+}
+.families {
+  border-top: 1px solid var(--rule);
+  padding: 24px 0;
+  display: grid;
+  gap: 8px;
+  max-width: 1150px;
+}
+.families > p {
+  max-width: 78ch;
+  font-size: 0.94rem;
+}
+.familyRows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 36px;
+  align-items: start;
+  margin: 6px 0 14px;
+}
+.familyRows summary {
+  list-style: none;
+  font-weight: 440;
+  line-height: 1.5;
+  color: var(--body);
+  font-size: 0.88rem;
+}
+.familyRows summary::-webkit-details-marker {
+  display: none;
+}
+.familyRows summary b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1rem;
+  gap: 6px;
+  font-weight: 630;
+  margin-bottom: 4px;
+}
+.familyRows summary b::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.familyRows summary .icon {
+  margin-left: auto;
+  width: 16px;
+}
+.familyRows [open] .icon {
+  transform: rotate(180deg);
+}
+.familyRows details[open] {
+  padding-bottom: 14px;
+}
+.families > .link {
+  justify-self: start;
+}
+.familyRows p,
+.classDetail p {
+  font-size: 0.91rem;
+  margin: 8px 0;
+}
+.familyRows .stackRow {
+  justify-content: space-between;
+}
+@media (max-width: 850px) {
+  .xRail {
+    display: none;
+  }
+  .xLayout {
+    display: block;
+    margin-top: 8px;
+  }
+  .xIndex {
+    display: inline-flex;
+  }
+  .exam {
+    padding: 12px 16px 36px;
+    max-width: 720px;
+  }
+  .xTop h1 {
+    font-size: 1.3rem;
+  }
+  .xTop button,
+  .xPhases button {
+    padding-inline: 8px;
+    gap: 5px;
+    font-size: 0.84rem;
+  }
+  .xTop {
+    gap: 0;
+  }
+  .xTop > div {
+    gap: 0;
+  }
+  .xTop .square {
+    width: 44px;
+  }
+  .xProgress {
+    padding: 6px 0 10px;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+  .xProgress .link {
+    font-size: 0.82rem;
+  }
+  .xPhases {
+    margin-top: 10px;
+  }
+  .xReading {
+    padding-block: 14px;
+    gap: 14px;
+  }
+  .xReading p {
+    font-size: 0.98rem;
+    line-height: 1.52;
+  }
+  #xLesson h2 {
+    margin-block: 4px 6px;
+  }
+  #xLesson .tabs {
+    gap: 20px;
+  }
+  .xFoot button {
+    font-size: 0.89rem;
+    padding: 9px 12px;
+  }
+  .familyRows {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 610px) {
+  .xFig {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 4px 13px 14px;
+  }
+  .xIllustration svg {
+    height: 130px;
+  }
+  .xIllustration b {
+    padding: 12px;
+  }
+  .xFig p {
+    font-size: 0.86rem;
+    margin-top: 8px;
+  }
+  .xSwitch {
+    justify-content: center;
+  }
+  .xSwitch button {
+    padding-inline: 10px;
+  }
+  .xTop h1 {
+    font-size: 1.1rem;
+  }
+  .xTop button {
+    padding-inline: 6px;
+  }
+  .xTop .neutral .icon {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .xTop h1 {
+    font-size: 1rem;
+  }
+  .xTop .xIndex .icon {
+    display: none;
+  }
+  .xTop button {
+    padding-inline: 4px;
+    font-size: 0.8rem;
+  }
+  .exam {
+    padding-inline: 12px;
+  }
+  .xFoot button {
+    padding-inline: 8px;
+  }
+  #xLesson .tabs {
+    gap: 14px;
+  }
+}

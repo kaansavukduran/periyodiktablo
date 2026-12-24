@@ -24,6 +24,7 @@ import { setAtom, atomHTML, firstSteps } from "./atom.ts";
 import { table, tableInit, summary, elementDetail } from "./table.ts";
 import { lab, labInit, practice, practiceInit, stopLab } from "./lab.ts";
 import "./learn.css";
+import { exam, examProgress } from "./exam/exam.ts";
 let section = "",
   step = -1,
   choice = -1;
@@ -31,7 +32,7 @@ const slug = (i: number) => (i ? String(i + 1) : "atom-nedir");
 const lessonPath = (i: number) => "/temel/" + slug(i);
 function nav() {
   $("header").innerHTML =
-    `<a href="#/temel" class="brand"><img src="./atom.svg" alt="" width="38" height="38">Periyodik Tablo</a><nav aria-label="Bölümler">${["tablo", "temel", "sandbox"].map((k, i) => `<a href="#/${k}" ${section === k ? 'aria-current="page"' : ""}>${icon(["table", "book", "lab"][i])}<span>${['<span class="full">Periyodik </span>Tablo', "Kimyanın Temeli", "Sandbox"][i]}</span></a>`).join("")}</nav><div class="extra">${ic("chart", "progress", "İlerlemem")}${ic("help", "help", "Yardım ve ayarlar")}</div>`;
+    `<a href="#/temel" class="brand"><img src="./atom.svg" alt="" width="38" height="38">Periyodik Tablo</a><nav aria-label="Bölümler">${["tablo", "temel", "tyt", "tyt-ayt", "sandbox"].map((k, i) => `<a href="#/${k}" ${section === k ? 'aria-current="page"' : ""}>${icon(["table", "book", "target", "chart", "lab"][i])}<span>${['<span class="full">Periyodik </span>Tablo', '<span class="longName">Kimyanın Temeli</span><span class="shortName" aria-label="Kimyanın Temeli">Temel</span>', "TYT Kimya", "TYT-AYT Kimya", "Sandbox"][i]}</span></a>`).join("")}</nav><div class="extra">${ic("chart", "progress", "İlerlemem")}${ic("help", "help", "Yardım ve ayarlar")}</div>`;
 }
 const pct = () =>
   `<p>${state.done.length} / 60 ders tamamlandı</p><progress max="60" value="${state.done.length}"></progress>`;
@@ -61,13 +62,14 @@ actions.progress = () =>
   modal(
     "İlerlemem",
     pct() +
+      examProgress() +
       summary() +
       btn("Tekrarı başlat", "go:/tablo/calis", "primary") +
       btn("Derslere git", "lessons"),
   );
 actions.help = () => {
   modal(
-    "Yardım ve ayarlar · 2.1",
+    "Yardım ve ayarlar · 2.2",
     `<p>İlk ders için <b>Kimyanın Temeli</b> bölümünü aç. Bir kavrama dokunarak açıklamasını görebilirsin. Adım adım çalış, ardından üç soruyu yanıtla.</p>${btn("Kimya sözlüğü", "dictionary", "row")}${btn("İlerlemem", "progress", "row")}${btn("Formül atölyesi", "go:/sandbox/formul", "row")}<h3>İlerlemeyi taşı</h3><p>Verilerin bu tarayıcıda saklanır. Başka bir cihaza geçerken yedek al.</p>${btn("Yedek indir", "backup", "neutral")} ${btn("Yedek yükle", "restore", "neutral")}<input type="file" hidden id="file" accept=".json"><details><summary>Kaynaklar ve lisanslar</summary><p>İzotop verileri <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA LiveChart</a>. Atom verileri <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>, standart atom ağırlıkları <a href="https://ciaaw.org/atomic-weights.htm">CIAAW</a>. Kimya içeriği için <a href="https://openstax.org/details/books/chemistry-2e">Chemistry 2e</a>. Şemalar öğretim amaçlıdır. Gerçek deney talimatı içermez.</p><a href="./Inter.txt">Inter · OFL</a> · <a href="./Three.txt">Three.js · MIT</a></details>`,
   );
   $<HTMLInputElement>("#file").onchange = (e) => {
@@ -235,12 +237,14 @@ function route() {
   stopLab();
   dlg.close();
   let path = location.hash.slice(1) || state.route;
-  if (!/^\/(temel|tablo|sandbox)(\/[a-z0-9-]+)*$/.test(path)) path = "/temel";
+  if (!/^\/(temel|tablo|tyt|tyt-ayt|sandbox)(\/[a-z0-9-]+)*$/.test(path))
+    path = "/temel";
   const [, k, arg = "", sub = ""] = path.split("/");
   section = k;
   state.route = path;
   nav();
   if (k === "temel") course(arg);
+  if (k === "tyt" || k === "tyt-ayt") exam(k, arg);
   if (k === "tablo") {
     main.innerHTML = table(arg);
     tableInit(arg);
@@ -250,11 +254,23 @@ function route() {
     labInit();
   }
   document.title =
-    (k === "temel" ? first().title : k === "tablo" ? "Elementler" : "Sandbox") +
-    " · Periyodik Tablo";
+    (k === "temel"
+      ? first().title
+      : k === "tablo"
+        ? "Elementler"
+        : k === "tyt"
+          ? "TYT Kimya"
+          : k === "tyt-ayt"
+            ? "TYT-AYT Kimya"
+            : "Sandbox") + " · Periyodik Tablo";
   save();
-  window.scrollTo(0, 0);
-  main.focus({ preventScroll: true });
+  if (path === "/tablo/renkler") {
+    $(".families").scrollIntoView({ block: "start" });
+    $(".families h2").focus({ preventScroll: true });
+  } else {
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
 }
 actions.route = route;
 init().then(() => {
