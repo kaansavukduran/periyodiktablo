@@ -1,3 +1,4 @@
+import { clues } from "./clues.ts";
 import { nuclearPanel } from "./compare.ts";
 import { elements, cats, review, type Progress } from "./core.ts";
 import {
@@ -103,10 +104,87 @@ actions.jump = (a) => {
   const box = $(".tableScroll");
   box.scrollLeft = +a * ($(".cell").offsetWidth + 4);
 };
+let deck: number[] = [],
+  correct = 0,
+  tries = 0;
+actions.clue = (v) => {
+  const start = +v * 5;
+  deck = shuffle([start, start + 1, start + 2, start + 3, start + 4]);
+  correct = tries = 0;
+  clueCard();
+};
+function clueCard() {
+  const k = deck[0],
+    first = Math.floor(k / 5) * 5;
+  if (!deck.length) {
+    modal(
+      "Tur tamamlandı",
+      `<p>5 sorudan ${correct} tanesini ilk denemede bildin.</p>${btn("Başka bir grup seç", "chooseClues", "neutral")}${btn("Çalışmaya geç", "mode:study", "primary")}`,
+    );
+    return;
+  }
+  modal(
+    "Hangi elementim?",
+    `<small>Soru ${6 - deck.length} / 5 · İlk denemede ${correct} doğru</small><h3>${clues[k][0]}</h3><div class="clueOptions">${elements
+      .slice(first, first + 5)
+      .map((e) =>
+        btn(`<b>${e.s}</b>${e.name}`, "guessElement:" + (e.z - 1), "neutral"),
+      )
+      .join(
+        "",
+      )}</div><div role="status" id="clueResult">İpucuna uyan elementi seç.</div>`,
+  );
+}
+actions.chooseClues = () =>
+  modal(
+    "İpucundan bul",
+    `<p>Günlük hayattan ipuçlarıyla ilk 20 elementi hatırla. Beş soruluk bir grup seç.</p>${[
+      0, 1, 2, 3,
+    ]
+      .map((i) =>
+        btn(
+          i * 5 +
+            1 +
+            "–" +
+            (i * 5 + 5) +
+            " · " +
+            elements
+              .slice(i * 5, i * 5 + 5)
+              .map((e) => e.s)
+              .join("   "),
+          "clue:" + i,
+          "row",
+        ),
+      )
+      .join("")}`,
+  );
+actions.guessElement = (v, t) => {
+  const k = deck[0],
+    right = +v === k;
+  if (!tries++ && right) correct++;
+  t.classList.add(right ? "good" : "bad");
+  (t as HTMLButtonElement).disabled = true;
+  if (right)
+    document
+      .querySelectorAll<HTMLButtonElement>(".clueOptions button")
+      .forEach((b) => (b.disabled = true));
+  $("#clueResult").innerHTML = right
+    ? `<p><b class="good">Evet, ${elements[k].name}!</b> ${clues[k][1]}</p>${btn(deck.length === 1 ? "Sonucumu gör" : "Sonraki ipucu", "anotherClue", "primary")}`
+    : `<p>${elements[+v].name} için başka bir ipucu var. Aradığımız elementin atom numarası ${k + 1}. Tekrar dene.</p>`;
+};
+actions.anotherClue = () => {
+  deck.shift();
+  tries = 0;
+  clueCard();
+};
+function spotlight(e: El) {
+  return `<div class="tile" style="--tint:${colors[e.cat]}"><small>${e.z}</small><b>${e.s}</b></div><div><h2>${e.name}</h2><small>${category(e)} · ${pos(e)}</small><p>${e.use}</p></div>`;
+}
 function grid(hide = false, only = 0) {
   return (
     overview() +
     `<div class="tableScroll" tabindex="0" role="region" aria-label="Periyodik tablo. Yatay kaydırarak tüm grupları gör."><div class="periodic" style="--size:${size}px">
+${hide ? "" : '<div id="spotlight"></div>'}
 ${Array.from({ length: 18 }, (_, i) => `<b style="grid-row:1;grid-column:${i + 2}">${i + 1}</b>`).join("")}
 ${Array.from({ length: 9 }, (_, i) => `<em style="grid-row:${i + 2};grid-column:1">${i < 7 ? i + 1 : i === 7 ? "*" : "**"}</em>`).join("")}
 <span style="grid-row:7;grid-column:4">57–71<br>*</span><span style="grid-row:8;grid-column:4">89–103<br>**</span>
@@ -129,6 +207,27 @@ function results() {
 function scrollTable() {
   const box = $(".tableScroll");
   if (!box) return;
+  const spot = $("#spotlight");
+  let exact: HTMLElement | null = null;
+  if (spot) {
+    const q = query.trim().toLowerCase();
+    const e =
+      elements.find((x) => x.s.toLowerCase() === q && matches(x)) ||
+      elements.find((x) => x.z === sel && matches(x)) ||
+      elements.find(matches)!;
+    spot.innerHTML = spotlight(e);
+    const preview = (ev: Event) => {
+      const cell = (ev.target as HTMLElement).closest<HTMLElement>(".cell");
+      if (cell)
+        spot.innerHTML = spotlight(
+          elements[Number(cell.dataset.do!.split(":")[1]) - 1],
+        );
+    };
+    box.onmouseover = preview;
+    box.addEventListener("focusin", preview);
+    if (q && e.s.toLowerCase() === q)
+      exact = box.querySelector<HTMLElement>('[data-do="element:' + e.z + '"]');
+  }
   const frame = $("#viewport");
   const sync = () => {
     scroll = box.scrollLeft;
@@ -148,7 +247,8 @@ function scrollTable() {
       : query || filter >= 0
         ? $(".cell:not(.dim)")
         : null;
-  if (target) box.scrollLeft = target.offsetLeft - box.clientWidth * 0.5;
+  if (exact || target)
+    box.scrollLeft = (exact || target)!.offsetLeft - box.clientWidth * 0.5;
 }
 function redraw() {
   if (!$("#results")) return;
@@ -163,7 +263,7 @@ export function table(arg: string) {
     filter = -1;
     mode = "grid";
   } else if (mode === "study") mode = "grid";
-  return `<div class="page"><div class="bar"><h1>Periyodik Tablo</h1>${btn("Derse dön", "return", "link")}</div><div class="tabs">${["Tablo", "Liste", "Çalış"].map((t, i) => btn(t, "mode:" + ["grid", "list", "study"][i], mode === ["grid", "list", "study"][i] ? "active" : "")).join("")}</div>
+  return `<div class="page"><div class="bar"><h1>Periyodik Tablo</h1>${btn("Derse dön", "return", "link")}</div><div class="tabs">${["Tablo", "Liste", "Çalış"].map((t, i) => btn(t, "mode:" + ["grid", "list", "study"][i], mode === ["grid", "list", "study"][i] ? "active" : "")).join("")}${btn(icon("target") + " İpucundan bul", "chooseClues", "link")}</div>
 ${
   mode === "study"
     ? '<div id="study"></div>'

@@ -203,35 +203,50 @@ function groups() {
   });
   return arr;
 }
+let illustration = 0;
 export function drawing(
   b: Board,
   interactive = false,
   highlight = "",
   box = "0 0 640 360",
 ) {
+  const gloss = "gloss" + ++illustration;
   return `<svg class="molecule" viewBox="${box}" aria-label="${b.nodes.map((n) => bySymbol(n.s).name).join(", ")}">
+<defs><radialGradient id="${gloss}" cx="33%" cy="22%" r="82%"><stop stop-color="white" stop-opacity=".7"/><stop offset=".43" stop-color="white" stop-opacity=".02"/><stop offset=".74" stop-color="#352449" stop-opacity=".05"/><stop offset="1" stop-color="#261630" stop-opacity=".32"/></radialGradient></defs>
 ${b.links
   .map(([i, j, o], idx) => {
     const a = b.nodes[i],
       b2 = b.nodes[j],
       dx = b2.x - a.x,
       dy = b2.y - a.y;
-    return `<g transform="translate(${a.x} ${a.y}) rotate(${(Math.atan2(dy, dx) * 180) / Math.PI})" ${interactive ? 'data-do="cut:' + idx + '"' : ""}><path d="M0 0H${Math.hypot(dx, dy)}" stroke="transparent" stroke-width="30"/>${Array.from({ length: o }, (_, k) => `<path d="M0 ${(k - (o - 1) / 2) * 8}h${Math.hypot(dx, dy)}" stroke="#475164" stroke-width="5"/>`).join("")}</g>`;
+    return `<g data-end="${b2.s}" transform="translate(${a.x} ${a.y}) rotate(${(Math.atan2(dy, dx) * 180) / Math.PI})" ${interactive ? 'data-do="cut:' + idx + '"' : ""}><path d="M0 0H${Math.hypot(dx, dy)}" stroke="transparent" stroke-width="30"/>${Array.from({ length: o }, (_, k) => `<path d="M0 ${(k - (o - 1) / 2) * 8}h${Math.hypot(dx, dy)}" stroke="#475164" stroke-width="5"/>`).join("")}</g>`;
   })
   .join("")}
-${b.nodes.map(({ x, y, s }, i) => `<g transform="translate(${x} ${y})" ${interactive ? 'data-node="' + i + '"' : ""} opacity="${highlight && highlight !== s ? 0.28 : 1}"><circle r="${s === "H" ? 22 : 27}" fill="${color(s)}" stroke="${(interactive && i === chosen) || s === highlight ? "#a74413" : "#27304166"}" stroke-width="${(interactive && i === chosen) || s === highlight ? 5 : 1.5}"/><text y="7" text-anchor="middle" font-size="21" font-weight="650" fill="${["C", "I", "Br"].includes(s) ? "white" : "#161823"}">${s}</text></g>`).join("")}</svg>`;
+${b.nodes.map(({ x, y, s }, i) => `<g data-atom="${s}" transform="translate(${x} ${y})" ${interactive ? 'data-node="' + i + '"' : ""} opacity="${highlight && highlight !== s ? 0.28 : 1}"><circle r="${s === "H" ? 22 : 27}" fill="${color(s)}" stroke="${(interactive && i === chosen) || s === highlight ? "#a74413" : "#27304166"}" stroke-width="${(interactive && i === chosen) || s === highlight ? 5 : 1.5}"/><circle r="${s === "H" ? 22 : 27}" fill="url(#${gloss})"/><text y="7" text-anchor="middle" font-size="21" font-weight="650" fill="${["C", "I", "Br"].includes(s) ? "white" : "#161823"}">${s}</text></g>`).join("")}</svg>`;
 }
 export function picture(m: Model, highlight = "") {
   const pts = layout(m);
-  return drawing(
+  const svg = drawing(
     {
       nodes: m.atoms.map((s, i) => ({ s, x: pts[i][0], y: pts[i][1] })),
       links: m.links,
     },
     false,
     highlight,
-    "-135 -116 270 232",
+    m.f === "H2O2"
+      ? "-124 -89 248 174"
+      : m.atoms.length === 2
+        ? "-105 -55 210 110"
+        : m.atoms.length === 3
+          ? "-135 -80 270 160"
+          : "-135 -116 270 232",
   );
+  return m.f !== "H2O2"
+    ? svg
+    : svg.replace(
+        "</svg>",
+        '<g class="peroxideLink"><path d="M0 -8V-44H-36M0 -44H36" fill="none" stroke="#ac4221" stroke-width="1.6"/><circle r="5" fill="#ac4221"/><text text-anchor="middle" y="-56" x="14" fill="#893318" font-size="15" font-weight="650">Peroksit grubu</text></g></svg>',
+      );
 }
 function buildHTML() {
   const list = groups(),
@@ -249,7 +264,7 @@ function buildHTML() {
 <div class="bar"><div class="stackRow">${["Tekli", "Çift", "Üçlü"].map((v, i) => btn(["— ", "═ ", "≡ "][i] + v, "order:" + i, order === i + 1 ? "on" : "")).join("")}</div><div>${btn("Geri al", "undo", "", "", !undo.length)}${btn("Yinele", "redo", "", "", !redo.length)}</div></div>
 ${goal ? "<b>Görev · " + pretty(goal) + " kur</b>" : ""}
 <div class="paper board">${drawing(board, true, "", board.nodes.every((n) => n.x >= 192 && n.x <= 448 && n.y >= 80 && n.y <= 268) ? "155 55 330 245" : "0 0 640 360")}${!list.length ? '<div class="empty">Bir elemente dokun veya hazır bir molekül seç.</div>' : ""}</div>
-<div class="bar"><h2>${labels.join(" + ") || "Boş ortam"}</h2>${m ? btn(m.name + " · 3B incele", "three:" + m.f, "primary") : ""}</div>
+<div class="bar"><h2>${labels.join(" + ") || "Boş ortam"}</h2>${m ? btn("Neden bu ad?", "whyName:" + m.f, "link") + btn(m.name + " · 3B incele", "three:" + m.f, "primary") : ""}</div>
 <p role="status">${goal && list.some((g) => g.m?.f === goal) ? "Başardın! " + pretty(goal) + " modelin hazır. " : ""}${message || (chosen >= 0 ? bySymbol(board.nodes[chosen].s).name + " seçildi. Bağlamak için ikinci atomu seç." : "İki atomu sırayla seçerek bağ kur. Bağı kaldırmak için çizgiye dokun.")}</p>
 <div class="stackRow">${btn("Sil", "del", "neutral", "Seçili atomu sil", chosen < 0)}${btn("Çoğalt", "dup", "neutral", "Seçili yapıyı çoğalt", chosen < 0)}${btn("Temizle", "wipe", "neutral", "", !list.length)}${btn("Kaydet", "bookmark", "neutral", "", !list.length)}${btn("Kayıtlar", "saved", "neutral")}${btn("Serbest ortama ekle", "sendBoard", "neutral", "", !list.length)}${btn("Görev al", "mission", "link")}</div>
 <details><summary>Klavye ile düzenle · ${board.nodes.length} atom, ${board.links.length} bağlantı</summary><div class="stackRow">${board.nodes.map((n, i) => btn(n.s + " " + (i + 1), "pick:" + i, i === chosen ? "on" : "neutral")).join("")}${board.links.map(([a, b], i) => btn(a + 1 + "–" + (b + 1) + " bağını kes", "cut:" + i)).join("")}</div></details>

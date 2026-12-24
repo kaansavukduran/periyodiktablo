@@ -1,4 +1,11 @@
-# Periyodik Tablo 2.0
+# Periyodik Tablo 2.1
+
+[Formül atölyesine gir](https://kaansavukduran.github.io/periyodiktablo/#/sandbox/formul) · [Bir oksijen daha](https://kaansavukduran.github.io/periyodiktablo/#/temel/34)
+
+**Hidrojen peroksit adını nereden alır?** H–O–O–H modelinde uçlardaki hidrojenleri ve ortadaki peroksit grubunu bul. **Bağları tamamla** ile iki H atomunun neden gerektiğini gör. **Farkı bul** ile H₂O, H₂O₂, 2H₂O ve CO₂ örneklerini karşılaştır. **Tepkimeyi izle** ile oksijenlerin nereye gittiğini tahmin edip serbest ortamda incele.
+
+- Formül atölyesinde **Keşfet** menüsünden modele, atom sayılarına veya ada bakarak formül yazmayı seç. **İpucu** ile başlayabilir, **Çözümü gör** ile örneği inceleyip yeniden deneyebilirsin. Katalog dışındaki formüllerde atomlar sayılır. Tek başına molekül formülü, maddenin bağ düzenini her zaman belirlemez.
+- **Tablo → İpucundan bul** ile ilk 20 elementi beşer soruluk gruplarda çalış. Tur sonucu ilk denemeleri sayar. Bu kısa oyun planlı tekrar günlerini değiştirmez.
 
 [Serbest Ortam](https://kaansavukduran.github.io/periyodiktablo/#/sandbox/serbest) · [Atom ve izotop karşılaştırması](https://kaansavukduran.github.io/periyodiktablo/#/sandbox/atom)
 
@@ -43,6 +50,7 @@ npm run preview
 npx playwright install chromium
 SITE=http://127.0.0.1:4173/ OFFLINE=1 npm run check:browser
 SITE=http://127.0.0.1:4173/ npm run check:free
+SITE=http://127.0.0.1:4173/ npm run check:learn
 ```
 
 Yüklü bir Chromium kullanmak için `CHROMIUM` değişkenine çalıştırılabilir dosya yolunu ver. `SHOTS=1` seçeneği Linux'ta /tmp dizinine görüntü kaydeder. Derleme, göreli varlık adresleri ve hash tabanlı bağlantılar kullanır. main dalına gelen değişiklikler GitHub Actions testlerinden sonra Pages'e yayımlanır.

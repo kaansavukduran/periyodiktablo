@@ -43,7 +43,8 @@ import {
 import "./free.css";
 let world = createRoom(),
   pending: Material[] = [];
-let waitingFirst = false;
+let waitingFirst = false,
+  peroxidePending = false;
 let selected = -1,
   tool = 0,
   source = 0,
@@ -144,6 +145,16 @@ function preset(key: string) {
       a.vz = 0;
     });
     log("2H₂ ve O₂ hazır. Isıt ve oynat ile bağların değişimini izle.");
+  } else if (key === "peroxide") {
+    add(world, "H2O2", -2.7, 0);
+    add(world, "H2O2", 2.7, 0);
+    world.atoms.forEach((a, i) => {
+      a.vx = i < 4 ? 1 : -1;
+      a.vy = a.vz = 0;
+    });
+    log(
+      "İki H₂O₂ ile başladın. Isıt ve oynat’a dokun. Sekiz atomun nasıl dağıldığını izle.",
+    );
   } else if (key === "ions") {
     add(world, makeAtom(11, 12, 10), -2.4, 0);
     add(world, makeAtom(17, 18, 18), 2.4, 0);
@@ -172,7 +183,11 @@ export function freeHTML() {
   quantity = 1;
   arrange = null;
   electrons = false;
-  if (!state.room && !pending.length) preset("water");
+  if (peroxidePending) {
+    if (state.room) remember();
+    preset("peroxide");
+    peroxidePending = false;
+  } else if (!state.room && !pending.length) preset("water");
   else if (!pending.length)
     log("Kayıtlı ortam açıldı. Başlat veya yeni bir madde ekle.");
   if (pending.length) {
@@ -459,7 +474,14 @@ function evolve() {
   elapsed += 1 / 60;
   collisions += result.event ? Math.max(result.hits, 1) : result.hits;
   if (result.event) {
-    log(result.event + " · Bağlar yeniden düzenlendi.");
+    log(
+      result.event +
+        (result.event.startsWith("2H₂O₂")
+          ? " · Dört H ve dört O korundu. İki su ve bir oksijen molekülü oluştu."
+          : result.event.startsWith("2H₂ +")
+            ? " · Dört H ve iki O şimdi iki su molekülünde."
+            : " · Atom sayısı korundu, bağlar değişti."),
+    );
     readings();
     persist();
   }
@@ -605,6 +627,23 @@ export function leaveRoom() {
 window.addEventListener("pagehide", () => {
   if (view) persist();
 });
+actions.tryPeroxide = () =>
+  modal(
+    "Oksijenler nereye gidiyor?",
+    `<p>İki hidrojen peroksit molekülünde dört H ve dört O var. İki su molekülü oluştuğunda geriye kaç oksijen atomu kalır?</p>
+<div class="stackRow">${[0, 2, 4].map((n) => btn(n + " atom", "predictO:" + n, "neutral")).join("")}</div>
+<p id="forecast" role="status"></p>
+<small>Örnek, serbest ortamdaki düzenin yerini alır. Aynı ekranda Geri al ile önceki düzenine dönebilirsin.</small>${btn("Serbest ortamda dene", "loadPeroxide", "primary")}`,
+  );
+actions.predictO = (a) => {
+  $("#forecast").textContent =
+    (a === "2" ? "Doğru! " : "Birlikte sayalım. ") +
+    "İki su molekülü iki oksijen atomu kullanır. Kalan iki O atomu bir O₂ molekülü oluşturur.";
+};
+actions.loadPeroxide = () => {
+  peroxidePending = true;
+  go("/sandbox/serbest");
+};
 actions.sendAtom = (a) => {
   const [p, n, e] = a.split(",").map(Number);
   pending = [makeAtom(p, n, e)];
@@ -779,12 +818,13 @@ actions.presets = () =>
         "İyon çekimi · Na⁺ ve Cl⁻",
         "Gaz karışımı · He ve Ne",
         "İzomerler · Etanol ve dimetil eter",
+        "Peroksidin ayrışması · 2H₂O₂",
         "Boş ortam",
       ]
         .map((s, i) =>
           btn(
             s,
-            "setup:" + ["water", "ions", "mix", "pair", "empty"][i],
+            "setup:" + ["water", "ions", "mix", "pair", "peroxide", "empty"][i],
             "row",
           ),
         )
@@ -799,6 +839,6 @@ actions.setup = (a) => {
 };
 actions.rules = () =>
   modal(
-    "Serbest ortam · 2.0",
+    "Serbest ortam · 2.1",
     `<p>Bir atomu veya hazır molekülü ekle. Konum seçerek bırak ile tek kopyayı istediğin yere koy. Bir parçacığı sürükle ya da Düzenle bölümünden seçip tuvale odaklanarak ok tuşlarıyla taşı. 3B görünümde arka planı sürükleyerek kabı döndür.</p><p>Isı arttıkça ortalama hareket hızlanır. Zıt yükler birbirini çeker, aynı işaretli yükler birbirini iter. Bir çizgi bir ortak elektron çiftini temsil eder. Noktalar öğretim simgesidir, elektron yörüngeleri veya kesin konumlar değildir.</p><h3>Desteklenen net dönüşümler</h3>${rules.map((r) => "<span>" + r.label + (r.heat ? " · Isıtılmış ortam" : "") + "</span>").join("")}<p>Isıtılmış örnekler için kullanılan 300 °C eşiği yalnızca simülasyon kontrolüdür. Gerçek tutuşma sıcaklığı veya deney tarifi değildir. Bir çarpışmada tüm gereken maddeler kapta varsa net dönüşüm uygulanır. Ara basamaklar, hız, enerji dengesi ve nükleer bozunma hesaplanmaz. Diğer yapılar hareket eder ancak ürün tahmini yapılmaz.</p><p>En fazla ${LIMIT} atom. Ortam otomatik kaydedilir. Eski kayıtlarını da kullanabilirsin.</p>`,
   );

@@ -14,7 +14,7 @@ export const units = [
 ];
 // Title | explanation | exploration | question | answer | distractor | vocabulary | definition | workspace
 export const lessons =
-  `Atom nedir?|İçtiğin su, soluduğun hava ve sen… Hepiniz atomlardan oluşuyorsunuz. Bir atomun ortasında çekirdek, çevresinde ise elektronlar bulunur.|Hidrojen atomunun ortasındaki protona dokun. Sonra mavi elektronu seç ve yüklerini karşılaştır.|Atomun merkezinde ne var?|Çekirdek|Elektron|Atom|Bir elementin kimliğini taşıyan en küçük birim.|a1
+  `Atom nedir?|İçtiğin su da soluduğun hava da atomlardan oluşur. Bir atomun ortasında çekirdek, çevresinde elektronlar bulunur.|Hidrojen atomunun ortasındaki protona dokun. Sonra mavi elektronu seç ve yüklerini karşılaştır.|Atomun merkezinde ne var?|Çekirdek|Elektron|Atom|Bir elementin kimliğini taşıyan en küçük birim.|a1
 Maddeden moleküle|Bir damla suya yeterince yaklaşabilseydin çok sayıda su molekülü görürdün. Her birinde birbirine bağlı üç atom var.|Damladan tek bir moleküle yaklaş. İki küçük H ile bir büyük O’yu say.|Bir su molekülünde kaç atom var?|3|2|Molekül|Birbirine bağlı iki veya daha çok atomdan oluşan yüksüz birim.|zoom
 Çekirdekte ne var?|Çekirdek, atomun kütlesinin neredeyse tamamını taşır. İçindeki protonlar artı yüklüdür. Nötronların elektrik yükü yoktur.|Helyumun çekirdeğini seç. İki proton ve iki nötronu ayırt et.|Hangi parçacığın yükü yoktur?|Nötron|Proton|Çekirdek|Protonları ve varsa nötronları barındıran merkez.|a2
 Elektron nerede?|Elektron çok hafif ve eksi yüklüdür. Çizimdeki çember, bulunabileceği enerji düzeyini temsil eder. Gerçekte izlediği sabit bir yol yoktur.|Mavi elektrona dokun. Protonla işaretlerinin ters olduğuna dikkat et.|Elektronun yükü nedir?|Negatif|Pozitif|Elektron|Çekirdeğin çevresinde bulunan eksi yüklü parçacık.|a1
@@ -47,7 +47,7 @@ Suyun şekli|Oksijen bağ elektronlarını hidrojenden daha güçlü çeker. Su 
 Aynı türden atomlar|Soluduğun oksijenin büyük kısmı O₂ molekülleri hâlindedir. İki atom da oksijen olduğu için bu bir element molekülüdür.|O₂ modelinde ayrı ayrı iki oksijen seç.|O₂ kaç çeşit element içerir?|1|2|Element molekülü|Tek tür elementin atomlarından oluşan molekül.|mO2
 Bileşik ne demek?|Karbon ve oksijen belirli oranlarda bağlandığında bileşik oluşturabilir. Karbondioksitte her karbon için iki oksijen bulunur.|CO₂ modelinde merkezdeki atomu seç ve bağları say.|CO₂ içindeki oksijen ve karbon oranı nedir?|2’ye 1|1’e 1|Bileşik|Farklı elementlerin belirli bir oranda kimyasal birleşimi.|mCO2
 Karışımı keşfet|Havada azot, oksijen ve başka gazlar aynı ortamda bulunur. Her gaz kendi kimliğini korur. Karışımın oranları değişebilir.|N₂ bulunan ortama O₂ ekle. İki molekülü bağlamadan yan yana bırak.|Hangisi karışımdır?|Hava|Saf su|Karışım|Birden fazla maddenin kimliğini koruyarak bir arada bulunması.|mN2
-Bir oksijen daha|H₂O su, H₂O₂ hidrojen peroksittir. Bir oksijenin eklenmesi bağ düzenini ve maddenin özelliklerini değiştirir. Hidrojen peroksit içilmez.|İki modelin O atomlarını ve aralarındaki bağları karşılaştır.|H₂O₂ molekülünde toplam kaç atom var?|4|3|Hidrojen peroksit|İki hidrojen ve iki oksijen içeren H₂O₂ bileşiği.|fH2O2
+Bir oksijen daha|Suda bir oksijene iki hidrojen bağlıdır. Hidrojen peroksitte iki oksijen birbirine tek bağla bağlanır. Her oksijene bir hidrojen bağlıdır. Bu madde içilmez.|Farkı bul’a dokun. Önce O atomlarını say, sonra aralarındaki çizgiyi ara.|H₂O₂ molekülünde toplam kaç atom var?|4|3|Hidrojen peroksit|İki hidrojen ve iki oksijen içeren H₂O₂ bileşiği.|fH2O2
 Yapı neden önemli?|Formül atomların sayılarını gösterir. Bağlanma sırasını her zaman söylemez. Örneğin C₂H₆O, etanol veya dimetil eter olabilir.|C₂H₆O içindeki atomları say. İki farklı bağlanma sırasını karşılaştır.|Bir formül her zaman tek bir yapıyı mı gösterir?|Hayır|Evet|İzomer|Aynı molekül formülüne sahip farklı yapılardan biri.|fC2H6O
 Büyük harf, küçük harf|CO, bir karbon ve bir oksijen içeren karbonmonoksittir. Co ise tek bir element olan kobalttır. Her büyük harfle yeni simge başlar.|Önce CO, sonra Co yaz. Atom sayısındaki farkı gör.|Kobalt nasıl yazılır?|Co|CO|Kimyasal formül|Element simgeleri ve sayılarla bileşimi gösteren yazı.|fCO
 Küçük sayılar|H₂O içindeki küçük 2 yalnızca hemen önceki H için geçerlidir. O yanında sayı yoksa bir oksijen okunur.|Küçük 2’ye dokun. Sayıyı silip yeniden ekle.|H₂O içinde kaç hidrojen var?|2|1|Alt indis|Önündeki simge ya da grubun kaç kez yer aldığını gösteren küçük sayı.|fH2O
@@ -115,7 +115,7 @@ Suda hangi atom elektronları daha güçlü çeker?|Oksijen|Hidrojen|Oksijen tar
 O₂ bir bileşik midir?|Hayır|Evet|İki atom aynı türdendir.
 Üç CO₂ molekülü kaç oksijen taşır?|6|3|Her molekülde iki oksijen vardır.
 Havaya biraz daha oksijen eklenirse hava hâlâ karışım mıdır?|Evet|Hayır|Karışımlar farklı oranlarda olabilir.
-Su ve peroksitte hangi sayı aynıdır?|Hidrojen sayısı|Oksijen sayısı|İkisinde de H₂ bulunur.
+Hidrojen perokside adını hangi grup verir?|–O–O–|O=C=O|Peroksit adını iki oksijen arasındaki tek bağdan tanırsın. CO₂’de oksijenler karbona bağlıdır.
 C₂H₆O formülünde toplam kaç atom var?|9|8|2 + 6 + 1 = 9.
 CO içinde kaç element türü var?|2|1|İki büyük harf iki simge başlatır.
 CO₂ içindeki 2 hangi atoma ait?|Oksijen|Karbon|Alt indis hemen önündeki simgeyi sayar.

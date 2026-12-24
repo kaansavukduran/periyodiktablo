@@ -1,0 +1,564 @@
+/* Formül atölyesi */
+#formula {
+  container-type: inline-size;
+  scroll-margin-top: calc(var(--nav) + 10px);
+  min-width: 0;
+}
+#formula :is(#keys, #samples)[hidden] {
+  display: none;
+}
+.formulaHead {
+  margin-bottom: 14px;
+}
+.formulaHead select {
+  max-width: 50%;
+  font-size: 0.94rem;
+}
+#samples,
+#attempt,
+.entry,
+.counts,
+.prefixes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.entry {
+  border: 1px solid #575b6a;
+  background: var(--input);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.entry:focus-within {
+  border-color: var(--orange);
+}
+.entry input {
+  background: none;
+  border: 0;
+  flex: 1;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.entry button:last-child {
+  border-left: 1px solid #444754;
+  border-radius: 0;
+  color: var(--body);
+}
+.entry .square {
+  color: var(--muted);
+}
+#samples {
+  justify-content: space-between;
+  gap: 0;
+}
+#samples button {
+  border-radius: 0;
+  min-width: 44px;
+  padding: 6px 10px;
+  font-size: 1rem;
+}
+#samples .on {
+  color: var(--orange);
+  background: none;
+  border-bottom: 2px solid;
+}
+#keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 5px;
+  margin-block: 10px;
+}
+#prompt:not(:empty) {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#attempt:not(:empty) {
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#fmsg:not(:empty) {
+  color: var(--body);
+  padding-top: 10px;
+  scroll-margin: 32px;
+}
+#fmsg .icon {
+  vertical-align: middle;
+}
+#out:not(:empty) {
+  margin: 12px auto 0;
+}
+#out > div {
+  margin: 0;
+}
+#out .formulaPaper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 20px 18px;
+}
+.formulaPaper .bar {
+  text-align: left;
+  min-height: 44px;
+  letter-spacing: -0.025em;
+  font-size: 1.22rem;
+}
+.formulaPaper .bar button {
+  font-size: 0.89rem;
+  color: #994220;
+  padding-inline: 0;
+}
+#out .pictures {
+  flex: 1;
+}
+#out .molecule,
+.questionArt .molecule,
+.formulaPairs .molecule {
+  min-height: 0;
+  height: clamp(165px, 27vh, 250px);
+  margin: 0 auto;
+  max-height: unset;
+  max-width: 100%;
+  width: 100%;
+}
+#out .pictures:has(svg + svg) svg {
+  min-width: 85px;
+  max-height: 128px;
+  flex: 1 0 30%;
+}
+#out .notation button {
+  border-bottom: 2px dotted #b89e88;
+  border-radius: 4px;
+}
+#out .notation .picked {
+  background: #ffd7b5;
+  border-bottom: 2px solid #bd5621;
+}
+#out .formulaPaper p {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.formulaPaper .pictures .atomsRow {
+  padding: 4px;
+  max-width: 100%;
+}
+#out .atomsRow i {
+  background: #3e516b;
+  color: white;
+}
+.reasoning h3 {
+  margin: 18px 0 6px;
+  font-size: 1.14rem;
+}
+.reasoning p {
+  line-height: 1.58;
+}
+.reasoning .stackRow {
+  margin-top: 20px;
+  justify-content: space-between;
+}
+.counts {
+  gap: 4px;
+  border-bottom: 1px solid var(--rule);
+  padding-block: 6px;
+  flex-wrap: wrap;
+}
+.counts button {
+  padding-inline: 8px;
+}
+.counts small {
+  margin-left: auto;
+}
+.dot {
+  background: #90c0e1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dotO {
+  background: #f26253;
+}
+.dotH {
+  background: #e4eafa;
+}
+.dotC {
+  background: #8792a9;
+}
+.dotCl {
+  background: #9ddc79;
+}
+#formula details {
+  margin: 20px 0 30px;
+}
+#formula summary {
+  color: var(--orange);
+  cursor: pointer;
+}
+.prefixes {
+  justify-content: space-evenly;
+  border-block: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.prefixes span {
+  text-align: center;
+  color: var(--orange);
+}
+.prefixes b {
+  display: block;
+  color: var(--text);
+}
+.exampleList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  column-gap: 18px;
+}
+.exampleList .row {
+  justify-content: start;
+  text-align: left;
+}
+.exampleList .row b {
+  min-width: 72px;
+  color: var(--orange);
+}
+.questionArt {
+  text-align: center;
+  padding: 16px;
+  font-weight: 650;
+  font-size: 1.25rem;
+}
+.questionArt:has(svg) {
+  padding: 6px;
+}
+.formulaPairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.formulaPairs button {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border: 3px solid transparent;
+  gap: 2px;
+  padding: 6px;
+  font-size: 1.2rem;
+}
+.formulaPairs button:hover:not(:disabled) {
+  background-color: #fff1d5;
+}
+.formulaPairs button.right {
+  border-color: #69b28d;
+}
+.formulaPairs button.miss {
+  border-color: var(--err);
+}
+.formulaPairs .molecule {
+  height: 135px;
+}
+.formulaPairs span:has(svg + svg) svg {
+  height: 72px;
+}
+#reason .primary {
+  margin-top: 12px;
+}
+@container (min-width:740px) {
+  #out {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(24px, 4cqw, 60px);
+  }
+  #editor {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    column-gap: clamp(24px, 4cqw, 60px);
+    align-items: center;
+  }
+  #samples {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  #keys,
+  #fmsg {
+    grid-column: 1/-1;
+  }
+  #attempt:not(:empty) {
+    margin: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #out .reasoning {
+    padding-block: 2px;
+  }
+  #out .formulaPaper {
+    min-height: 410px;
+  }
+}
+@container (max-width:739px) {
+  .formulaHead h2 {
+    font-size: 1.12rem;
+  }
+  .formulaHead select {
+    padding: 6px;
+    font-size: 0.89rem;
+  }
+  #out .formulaPaper {
+    padding: 4px 14px 12px;
+    gap: 2px;
+  }
+  #out .formulaPaper .bar {
+    font-size: 1.05rem;
+  }
+  #out .molecule,
+  .questionArt .molecule {
+    height: 165px;
+  }
+  #out .tok {
+    font-size: 1.75rem;
+    min-height: 44px;
+    padding: 0;
+  }
+  #out .tok sub {
+    font-size: 1.24rem;
+    top: 7px;
+  }
+  #out .formulaPaper p {
+    font-size: 0.8rem;
+  }
+  .reasoning h3 {
+    margin-top: 12px;
+  }
+  #out:not(:empty) {
+    margin-top: 8px;
+  }
+  #attempt button {
+    padding-inline: 8px;
+    font-size: 0.87rem;
+  }
+  #samples button {
+    font-size: 0.94rem;
+    padding-inline: 5px;
+  }
+  .reasoning p {
+    font-size: 0.96rem;
+  }
+}
+@container (max-width:350px) {
+  #attempt button,
+  .reasoning button {
+    padding-inline: 5px;
+    font-size: 0.81rem;
+    gap: 4px;
+  }
+  .formulaHead select {
+    max-width: 47%;
+    font-size: 0.82rem;
+  }
+  .formulaHead h2 {
+    font-size: 1rem;
+  }
+  .formulaPaper .bar strong {
+    max-width: 65%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .questionArt,
+  .formulaPairs,
+  #reason p,
+  .success,
+  .quiz h2,
+  .guide h3,
+  .zoom svg {
+    animation: appear 0.26s ease-out;
+  }
+  @keyframes appear {
+    from {
+      transform: translateY(5px);
+      opacity: 0.15;
+    }
+  }
+}
+#attempt {
+  scroll-margin-top: calc(var(--nav) + 8px);
+}
+#out .tok:has(+ .tok sub) {
+  justify-content: flex-end;
+}
+#out .tok:has(sub) {
+  justify-content: flex-start;
+}
+#out .tok:has(sub):not(:last-child) {
+  padding-right: 0;
+}
+
+#out .tok {
+  min-width: 44px;
+}
+#out .notation {
+  gap: 0;
+}
+#out .formulaPaper[data-formula="H2O2"] .pictures:has(svg:only-child) svg {
+  height: clamp(200px, 31vh, 295px);
+}
+.formulaPairs .peroxideLink,
+.questionArt .peroxideLink {
+  display: none;
+}
+.formulaPairs .paper {
+  max-width: none;
+  min-width: 0;
+}
+.formulaPairs span {
+  min-width: 0;
+}
+#formula .questionArt[hidden] {
+  display: none;
+}
+#firstSteps {
+  scroll-margin-block: calc(var(--nav) + 10px);
+}
+.cue {
+  display: none;
+}
+.course:has([data-cue="0"]) .cue0,
+.course:has([data-cue="2"]) .cue2 {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cue {
+    animation: hintPulse 1.3s ease-in-out 3;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes hintPulse {
+    50% {
+      transform: scale(1.14);
+      opacity: 0.55;
+    }
+  }
+}
+.zoom:has(svg:not(.icon)) {
+  padding: 6px;
+}
+.zoom svg:not(.icon) {
+  width: 100%;
+  height: clamp(208px, 42vh, 365px);
+}
+.workspace .zoom svg:not(.icon) {
+  height: clamp(246px, 48vh, 520px);
+}
+#spotlight {
+  grid-area: 2 / 5 / 5 / 14;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0 20px;
+  max-width: 510px;
+}
+#spotlight .tile {
+  height: 88px;
+  width: 82px;
+  flex: none;
+}
+#spotlight p {
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+.clueOptions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.clueOptions button {
+  display: grid;
+  flex: 1;
+  padding: 10px 8px;
+  font-size: 0.83rem;
+  gap: 3px;
+}
+.clueOptions b {
+  font-size: 1.25rem;
+}
+.clueOptions :is(.good, .bad) {
+  opacity: 1;
+}
+#clueResult p {
+  margin-bottom: 10px;
+}
+.tabs button[data-do="chooseClues"] {
+  margin-left: auto;
+  color: var(--orange);
+  min-width: 0;
+}
+@media (max-width: 1024px) {
+  #spotlight {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .lab.page {
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .lab > .bar > h1 {
+    font-size: 1.27rem;
+  }
+  .lab > .tabs button,
+  .lab > .tabs > button[data-do="go:/sandbox/serbest"] {
+    min-height: 44px;
+  }
+  .formulaHead {
+    margin-bottom: 6px;
+  }
+  #out .formulaPaper[data-formula="H2O2"] .pictures:has(svg:only-child) svg {
+    height: 163px;
+  }
+  .page .tabs:has([data-do="chooseClues"]) {
+    gap: 10px;
+  }
+  .page .tabs:has([data-do="chooseClues"]) button {
+    min-width: 0;
+    font-size: 0.82rem;
+  }
+  .tabs button[data-do="chooseClues"] {
+    gap: 4px;
+  }
+  .counts {
+    padding-block: 0;
+  }
+}
+@media (max-width: 360px) {
+  [data-do="chooseClues"] .icon {
+    display: none;
+  }
+}
+
+.bondSteps .vacant circle:first-child {
+  fill: #fff8ea;
+  stroke-dasharray: 5 4;
+  stroke-width: 2.3;
+  stroke: #955039;
+}
+.bondSteps .vacant circle + circle,
+.bondSteps .vacant text {
+  display: none;
+}
+.bondSteps .openBond path {
+  stroke-dasharray: 6 5;
+}
+.reasoning .link + h3 {
+  margin-top: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #keys:not([hidden]) {
+    transition: opacity 0.18s ease-out;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .bondSteps [data-atom="H"]:not(.vacant) {
+    animation: appear 0.25s ease-out;
+  }
+}

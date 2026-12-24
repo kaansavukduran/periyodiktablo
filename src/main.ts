@@ -19,9 +19,11 @@ import {
   go,
   esc,
 } from "./ui.ts";
-import { setAtom, atomHTML } from "./atom.ts";
+import { drop } from "./drop.ts";
+import { setAtom, atomHTML, firstSteps } from "./atom.ts";
 import { table, tableInit, summary, elementDetail } from "./table.ts";
 import { lab, labInit, practice, practiceInit, stopLab } from "./lab.ts";
+import "./learn.css";
 let section = "",
   step = -1,
   choice = -1;
@@ -65,8 +67,8 @@ actions.progress = () =>
   );
 actions.help = () => {
   modal(
-    "Yardım ve ayarlar · 2.0",
-    `<p>İlk ders için <b>Kimyanın Temeli</b> bölümünü aç. Bir kavrama dokunarak açıklamasını görebilirsin. Adım adım çalış, ardından üç soruyu yanıtla.</p>${btn("Kimya sözlüğü", "dictionary", "row")}${btn("İlerlemem", "progress", "row")}${btn("Formül okuyucu", "go:/sandbox/formul", "row")}<h3>İlerlemeyi taşı</h3><p>Verilerin bu tarayıcıda saklanır. Başka bir cihaza geçerken yedek al.</p>${btn("Yedek indir", "backup", "neutral")} ${btn("Yedek yükle", "restore", "neutral")}<input type="file" hidden id="file" accept=".json"><details><summary>Kaynaklar ve lisanslar</summary><p>İzotop verileri <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA LiveChart</a>. Atom verileri <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>, standart atom ağırlıkları <a href="https://ciaaw.org/atomic-weights.htm">CIAAW</a>. Kimya içeriği için <a href="https://openstax.org/details/books/chemistry-2e">Chemistry 2e</a>. Şemalar öğretim amaçlıdır. Gerçek deney talimatı içermez.</p><a href="./Inter.txt">Inter · OFL</a> · <a href="./Three.txt">Three.js · MIT</a></details>`,
+    "Yardım ve ayarlar · 2.1",
+    `<p>İlk ders için <b>Kimyanın Temeli</b> bölümünü aç. Bir kavrama dokunarak açıklamasını görebilirsin. Adım adım çalış, ardından üç soruyu yanıtla.</p>${btn("Kimya sözlüğü", "dictionary", "row")}${btn("İlerlemem", "progress", "row")}${btn("Formül atölyesi", "go:/sandbox/formul", "row")}<h3>İlerlemeyi taşı</h3><p>Verilerin bu tarayıcıda saklanır. Başka bir cihaza geçerken yedek al.</p>${btn("Yedek indir", "backup", "neutral")} ${btn("Yedek yükle", "restore", "neutral")}<input type="file" hidden id="file" accept=".json"><details><summary>Kaynaklar ve lisanslar</summary><p>İzotop verileri <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA LiveChart</a>. Atom verileri <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>, standart atom ağırlıkları <a href="https://ciaaw.org/atomic-weights.htm">CIAAW</a>. Kimya içeriği için <a href="https://openstax.org/details/books/chemistry-2e">Chemistry 2e</a>. Şemalar öğretim amaçlıdır. Gerçek deney talimatı içermez.</p><a href="./Inter.txt">Inter · OFL</a> · <a href="./Three.txt">Three.js · MIT</a></details>`,
   );
   $<HTMLInputElement>("#file").onchange = (e) => {
     const file = (e.target as HTMLInputElement).files?.[0];
@@ -85,6 +87,18 @@ actions.dictionary = () => {
     $("#defs").innerHTML =
       [
         ...lessons,
+        {
+          term: "Peroksit grubu",
+          def: "Birbirine tek bağla bağlı iki oksijenden oluşan –O–O– grubu. Hidrojen peroksitte iki ucuna birer H bağlıdır.",
+        },
+        {
+          term: "Sayı ön eki",
+          def: "Bazı adlarda atom sayısını veren hece. Mono bir, di iki, tri üç, tetra dört, penta beş demek. Karbondioksitte iki oksijen vardır.",
+        },
+        {
+          term: "Oksit",
+          def: "Oksijenin başka bir elementle oluşturduğu ve oksijenin yükseltgenme basamağının −2 olduğu bileşik. Örneğin MgO ve CO₂.",
+        },
         {
           term: "İzoton",
           def: "Nötron sayısı aynı, proton sayısı farklı çekirdeklerden biri. Örneğin helyum-7 ve berilyum-9.",
@@ -127,14 +141,14 @@ function quiz() {
     applicationQuestions[i],
   ];
   if (step >= 3)
-    return `<div class="success">${icon("check")}<h2>${i === 59 ? "Son dersi tamamladın!" : "Ders tamamlandı"}</h2><p>${l.term} · ${l.def}</p>${pct()}${btn("Tekrar çöz", "quiz")}</div>`;
+    return `<div class="success">${icon("check")}<h2>${i === 59 ? "Son dersi tamamladın!" : "Ders tamamlandı"}</h2><p>${l.term} · ${l.def}</p>${pct()}${i < 59 ? `<p>Sırada <b>${lessons[i + 1].title}</b></p>` : ""}${btn("Tekrar çöz", "quiz")}</div>`;
   const [q, a, b, why] = questions[step];
   const items = (i + step + (step === 2 ? 1 : 0)) % 2 ? [b, a] : [a, b];
   return `<div class="quiz"><small>Soru ${step + 1} / 3</small><h2>${q}</h2>${items.map((x) => btn(x, "choice:" + Number(x === a), "answer " + (choice === Number(x === a) ? (x === a ? "good" : "bad") : ""), "", choice === 1)).join("")}<div role="status">${choice === -1 ? "" : `<p><b>${choice ? "Doğru!" : "Tekrar dene."}</b> ${why}</p>`}</div></div>`;
 }
 function footer() {
   const i = state.lesson;
-  return `${btn(icon("back") + " Geri", "previous", "neutral", "", step < 0 && !i)}${btn((step < 0 ? "Devam" : step === 2 ? "Dersi bitir" : step === 3 ? (i === 59 ? "İlerlemem" : "Sonraki ders") : "Devam") + icon("next"), "forward", "primary", "", step >= 0 && step < 3 && choice !== 1)}`;
+  return `${step < 0 && !i ? btn(icon("book") + " Sözlük", "dictionary", "neutral") : btn(icon("back") + " Geri", "previous", "neutral")}${btn((step < 0 ? "Soruları çöz" : step === 2 ? "Dersi bitir" : step === 3 ? (i === 59 ? "İlerlemem" : "Sonraki ders") : "Devam") + icon("next"), "forward", "primary", "", step >= 0 && step < 3 && choice !== 1)}`;
 }
 function sidebar() {
   const i = state.lesson,
@@ -143,7 +157,7 @@ function sidebar() {
 <div class="tracks">${Array.from({ length: 5 }, (_, j) => `<i class="${state.done.includes(i - (i % 5) + j) ? "done" : j === i % 5 ? "current" : ""}"></i>`).join("")}</div>
 <h1>${l.title}</h1><p class="intro">${i === 0 ? l.intro.replace("atomlardan", btn("atomlardan", "term", "inline")) : l.intro}</p>
 <div class="tabs">${btn(icon("book") + "Adım adım", "learn", step < 0 ? "active" : "")}${btn(icon("target") + "Kendini sına", "quiz", step >= 0 ? "active" : "")}</div>
-<div class="guide">${step < 0 ? `<h3>${icon("bulb")} ${i === 0 ? "Atomu keşfet" : "Sen dene"}</h3><p>${l.task}</p>${i === 0 ? btn(icon("drop") + " Suya yakından bak", "zoom:0", "link") : btn(icon("book") + " " + l.term, "term", "link")}` : quiz()}</div>`;
+<div class="guide">${step < 0 ? (i === 0 ? `<div id="firstSteps" aria-live="polite">${firstSteps()}</div>` : `<h3>${icon("bulb")} Sen dene</h3><p>${l.task}</p>${btn(icon("book") + " " + l.term, "term", "link")}`) : quiz()}</div>`;
 }
 function refresh() {
   const s = $(".lessonText");
@@ -164,7 +178,7 @@ actions.zoom = (v) => {
   let i = +v;
   modal(
     "Bir damladan atoma",
-    `<div class="paper zoom">${[icon("drop"), Array.from({ length: 16 }, () => "<span>H₂O</span>").join(""), "<b>H — O — H</b>", "<b>H</b>"][i]}</div><p>${["Bir damla suyun içinde çok sayıda molekül var.", "Her H₂O bir su molekülü. Tek birine yaklaşalım.", "İki H hidrojen, ortadaki O oksijen atomu.", "Bir hidrojen atomunun içinde bir proton ve bir elektron var."][i]}</p>${btn(i === 3 ? "Atoma dön" : "Yaklaş " + icon("next"), i === 3 ? "close" : "zoom:" + (i + 1), "primary")}`,
+    `${drop(i)}<small>${i + 1} / 4 · ${["Su damlası", "Su molekülleri", "Tek bir H₂O", "Hidrojen atomu"][i]}</small><p>${["Bir damla suyun içinde çok sayıda molekül var. Biraz daha yakından bakalım.", "Her kırmızı oksijene iki hidrojen bağlı. Ortadaki su molekülünü büyütelim.", "İki H ve bir O görüyoruz. H’nin yanına 2 yazarız. Tek O için sayı yazmayız. Bu yüzden suyun formülü H₂O.", "Soldaki H atomunun içinde bir proton ve bir elektron var. H bir atomu, H₂O ise üç atomdan oluşan bir molekülü gösteriyor."][i]}</p><div class="bar">${btn("Geri", "zoom:" + (i - 1), "neutral", "", !i)}${btn(i === 3 ? "Bitir" : "Yaklaş " + icon("next"), i === 3 ? "close" : "zoom:" + (i + 1), "primary")}</div>`,
   );
 };
 actions.quiz = () => {
