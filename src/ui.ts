@@ -1,3 +1,4 @@
+import { validRoom, type Room } from "./room.ts";
 import type { Progress } from "./core.ts";
 import { bySymbol, models } from "./core.ts";
 export const paths: Record<string, string> = {
@@ -73,6 +74,7 @@ export type Board = {
 };
 type Save = {
   version: 1;
+  room?: Room;
   updated?: number;
   lesson: number;
   done: number[];
@@ -121,6 +123,7 @@ export function validBoard(b: Board) {
 function valid(x: Save) {
   return (
     x?.version === 1 &&
+    (x.room === undefined || validRoom(x.room)) &&
     (x.updated === undefined || Number.isSafeInteger(x.updated)) &&
     Number.isInteger(x.lesson) &&
     x.lesson >= 0 &&

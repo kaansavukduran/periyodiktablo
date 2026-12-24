@@ -1,3 +1,4 @@
+import { sendBoard } from "./free.ts";
 import { bySymbol, models, elements, pretty, parse } from "./core.ts";
 import { layout, color, type Model, type Link, modelFor } from "./models.ts";
 import {
@@ -250,7 +251,7 @@ ${goal ? "<b>Görev · " + pretty(goal) + " kur</b>" : ""}
 <div class="paper board">${drawing(board, true, "", board.nodes.every((n) => n.x >= 192 && n.x <= 448 && n.y >= 80 && n.y <= 268) ? "155 55 330 245" : "0 0 640 360")}${!list.length ? '<div class="empty">Bir elemente dokun veya hazır bir molekül seç.</div>' : ""}</div>
 <div class="bar"><h2>${labels.join(" + ") || "Boş ortam"}</h2>${m ? btn(m.name + " · 3B incele", "three:" + m.f, "primary") : ""}</div>
 <p role="status">${goal && list.some((g) => g.m?.f === goal) ? "Başardın! " + pretty(goal) + " modelin hazır. " : ""}${message || (chosen >= 0 ? bySymbol(board.nodes[chosen].s).name + " seçildi. Bağlamak için ikinci atomu seç." : "İki atomu sırayla seçerek bağ kur. Bağı kaldırmak için çizgiye dokun.")}</p>
-<div class="stackRow">${btn("Sil", "del", "neutral", "Seçili atomu sil", chosen < 0)}${btn("Çoğalt", "dup", "neutral", "Seçili yapıyı çoğalt", chosen < 0)}${btn("Temizle", "wipe", "neutral", "", !list.length)}${btn("Kaydet", "bookmark", "neutral", "", !list.length)}${btn("Kayıtlar", "saved", "neutral")}${btn("Görev al", "mission", "link")}</div>
+<div class="stackRow">${btn("Sil", "del", "neutral", "Seçili atomu sil", chosen < 0)}${btn("Çoğalt", "dup", "neutral", "Seçili yapıyı çoğalt", chosen < 0)}${btn("Temizle", "wipe", "neutral", "", !list.length)}${btn("Kaydet", "bookmark", "neutral", "", !list.length)}${btn("Kayıtlar", "saved", "neutral")}${btn("Serbest ortama ekle", "sendBoard", "neutral", "", !list.length)}${btn("Görev al", "mission", "link")}</div>
 <details><summary>Klavye ile düzenle · ${board.nodes.length} atom, ${board.links.length} bağlantı</summary><div class="stackRow">${board.nodes.map((n, i) => btn(n.s + " " + (i + 1), "pick:" + i, i === chosen ? "on" : "neutral")).join("")}${board.links.map(([a, b], i) => btn(a + 1 + "–" + (b + 1) + " bağını kes", "cut:" + i)).join("")}</div></details>
 <small>Çizim bir taslaktır. Yalnızca katalogla eşleşen yapılar adlandırılır. Basit bağ kuralları kararlılık veya tepkime tahmini yapmaz.</small></div>`;
 }
@@ -482,3 +483,5 @@ actions.three = async (f) => {
         "Bu cihazda 3B açılamadı. 2B modeli inceleyebilirsin.";
   }
 };
+
+actions.sendBoard = () => sendBoard(board);

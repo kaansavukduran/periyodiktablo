@@ -1,3 +1,4 @@
+import { freeHTML, mountRoom, leaveRoom } from "./free.ts";
 import { parse, pretty, models, elements, bySymbol, lessons } from "./core.ts";
 import { modelFor } from "./models.ts";
 import {
@@ -21,7 +22,10 @@ import {
   stop,
 } from "./experiments.ts";
 import { atomHTML, setAtom } from "./atom.ts";
-export const stopLab = stop;
+export function stopLab() {
+  stop();
+  leaveRoom();
+}
 let token = "",
   training = 0,
   example = 0;
@@ -286,11 +290,12 @@ export function practiceInit(view: string) {
   }
 }
 export function lab(arg: string, sub: string) {
-  let keys = ["atom", "molekul", "formul", "deney", "tepkime"],
+  let keys = ["atom", "molekul", "formul", "deney", "tepkime", "serbest"],
     i = Math.max(0, keys.indexOf(arg));
   if (i === 0) setAtom(1);
-  return `<div class="page lab"><div class="bar"><h1>Sandbox</h1>${btn("Derse dön", "return", "link")}</div><div class="tabs">${["Atom", "Molekül", "Formül", "Deney", "Tepkime"].map((s, j) => btn(s, "go:/sandbox/" + keys[j], i === j ? "active" : "")).join("")}</div>${i === 0 ? atomHTML() : i === 1 ? startBoard("", true) : i === 2 ? formula("H2O") : i === 3 ? experiment(0) : reaction(0)}</div>`;
+  return `<div class="page lab"><div class="bar"><h1>Sandbox <small>2.0</small></h1>${btn("Derse dön", "return", "link")}</div><div class="tabs">${["Atom", "Molekül", "Formül", "Deney", "Tepkime", "Serbest Ortam"].map((s, j) => btn(s, "go:/sandbox/" + keys[j], i === j ? "active" : "")).join("")}</div>${i === 5 ? freeHTML() : i === 0 ? atomHTML(true) : i === 1 ? startBoard("", true) : i === 2 ? formula("H2O") : i === 3 ? experiment(0) : reaction(0)}</div>`;
 }
 export function labInit() {
+  mountRoom();
   practiceInit("");
 }

@@ -1,3 +1,4 @@
+import { nuclearPanel } from "./compare.ts";
 import { elements, cats, review, type Progress } from "./core.ts";
 import {
   state,
@@ -59,12 +60,12 @@ export function elementDetail(e: El, lesson = false) {
   ]
     .map(([l, x]) => `<div><small>${l}</small><strong>${x}</strong></div>`)
     .join("")}</div>
-<p>${e.use}</p><p>${["Bir elektron vererek +1 yüklü iyon oluşturabilir.", "İki elektron vererek +2 yüklü iyon oluşturabilir.", "Metalik bağlar kurar. Birçok geçiş metali farklı yüklerde iyon oluşturabilir.", "Katı hâldeki metal yapısında metalik bağ görülür.", "Genellikle elektron paylaşarak bağ kurar.", "Birçok bileşiğinde elektron paylaşarak kovalent bağ kurar.", "Genellikle bir elektron alabilir ya da bir ortak bağ kurabilir.", "Soy gazlar genellikle tek atom hâlinde bulunur.", "Bileşiklerinde +3 yükü yaygındır.", "Radyoaktiftir. Bazı üyeleri farklı yüklerde iyonlar oluşturur."][e.cat]}${e.z >= 104 ? " Süper ağır elementlerde sınıf ve elektron düzeni gibi bilgiler tahmine dayanabilir." : e.s === "Po" ? " Polonyumun sınıflandırması kaynağa göre değişir." : ""}</p>
+${nuclearPanel(e.z, e.iso - e.z, e.z)}<p>${e.use}</p><p>${["Bir elektron vererek +1 yüklü iyon oluşturabilir.", "İki elektron vererek +2 yüklü iyon oluşturabilir.", "Metalik bağlar kurar. Birçok geçiş metali farklı yüklerde iyon oluşturabilir.", "Katı hâldeki metal yapısında metalik bağ görülür.", "Genellikle elektron paylaşarak bağ kurar.", "Birçok bileşiğinde elektron paylaşarak kovalent bağ kurar.", "Genellikle bir elektron alabilir ya da bir ortak bağ kurabilir.", "Soy gazlar genellikle tek atom hâlinde bulunur.", "Bileşiklerinde +3 yükü yaygındır.", "Radyoaktiftir. Bazı üyeleri farklı yüklerde iyonlar oluşturur."][e.cat]}${e.z >= 104 ? " Süper ağır elementlerde sınıf ve elektron düzeni gibi bilgiler tahmine dayanabilir." : e.s === "Po" ? " Polonyumun sınıflandırması kaynağa göre değişir." : ""}</p>
 <div class="stackRow">${lesson ? btn("Tabloda bul", "go:/tablo/" + e.z, "primary") : btn("Atomu incele", "inspect:" + e.z, "neutral")}${btn("Ezberle", "train:" + e.z, "neutral")}${btn("Sandbox’a ekle", "addLab:" + e.s, "neutral")}</div></div>`;
 }
 actions.inspect = (z) => {
   setAtom(+z);
-  modal(elements[+z - 1].name, atomHTML());
+  modal(elements[+z - 1].name, atomHTML(true));
 };
 let filter = -1,
   query = "",

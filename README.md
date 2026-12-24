@@ -1,4 +1,15 @@
-# Periyodik Tablo
+# Periyodik Tablo 2.0
+
+[Serbest Ortam](https://kaansavukduran.github.io/periyodiktablo/#/sandbox/serbest) · [Atom ve izotop karşılaştırması](https://kaansavukduran.github.io/periyodiktablo/#/sandbox/atom)
+
+**Serbest Ortam** içinde ilk açılıştaki 2H₂ + O₂ örneği için **Isıt ve oynat** düğmesine dokun. **Gözlem** bölümünde bağları, toplam yükü, atomları ve tepkime günlüğünü incele. **Boşalt** ile kendi deneyine geç.
+
+- **Ekle** ile 118 elementten birini, 35 molekül modelinden birini veya Molekül bölümünden bir kaydı seç. Proton, nötron ve elektron sayılarını düzenleyerek farklı iyon ve izotoplar ekleyebilirsin. Konum seçerek bırak seçeneği tek kopyayı istediğin yere koyar.
+- **Düzenle** içinde bir atomun kimliğini veya yükünü değiştirebilir, yapıyı çoğaltabilirsin. **Bağ kur** içinde iki atomu seçerek tekli, çift, üçlü bağ kurabilir, bağı kesebilir veya ilk atomdan ikinciye bir elektron aktarabilirsin.
+- 2B ve 3B aynı kayıtla çalışır. Boş alanı sürüklediğinde 3B kamera döner. Taşımak için molekülü sürükle veya seçip tuvale odaklanarak ok tuşlarını kullan. Kabı daraltmak için Gözlem bölümüne git.
+- **Atom → Karşılaştır** altında izotop, izoton, izobar, moleküler izomer ve nükleer izomer ayrımını incele. Helyum-7 için 2 proton ve 5 nötron seç. Elektron sayısı yükü değiştirir.
+- En çok 96 atom tutulur. Duraklatılmış ortam otomatik açılır. Yardım menüsündeki JSON yedekleri serbest ortamı içerir. 1.0 kayıtları da okunabilir.
+
 
 [İlk dersi aç](https://kaansavukduran.github.io/periyodiktablo/#/temel/atom-nedir) · [118 elementi keşfet](https://kaansavukduran.github.io/periyodiktablo/#/tablo) · [Ezber çalış](https://kaansavukduran.github.io/periyodiktablo/#/tablo/calis) · [Molekül kur](https://kaansavukduran.github.io/periyodiktablo/#/sandbox/molekul)
 
@@ -12,7 +23,7 @@
 
 İlerleme ve molekül kayıtları bu tarayıcıda tutulur. Yardım menüsünden JSON yedeği taşıyabilirsin. İki cihaz arasında otomatik eşitleme yoktur. İlk çevrimiçi yüklemede önbellek tamamlandıktan sonra aynı tarayıcıda çevrimdışı kullanılabilir.
 
-Atomlar, bağlar ve tanecik hareketleri öğretim için basitleştirilmiştir. Katalogdaki 33 modelin 3B geometrisi idealleştirilmiştir. WebGL açılamadığında 2B görünüm korunur. Çizilen her yapı kararlı olmayabilir. 12 tepkime hazır örneklerden oluşur. Gerçek deney koşulları, tepkime hızı, rastgele karışımların ürünleri ve güvenli laboratuvar uygulamaları bu modellerden çıkarılamaz.
+Atomlar, bağlar ve tanecik hareketleri öğretim için basitleştirilmiştir. Katalogdaki 33 modelin 3B geometrisi idealleştirilmiştir. WebGL açılamadığında 2B görünüm korunur. Çizilen her yapı kararlı olmayabilir. Tepkime bölümündeki 12 denkleştirme örneğinden ayrı olarak Serbest Ortam, 9 net dönüşüm ve basitleştirilmiş hareket, çarpışma, itme ve çekim kuralları içerir. Yeterli sayıda uygun parçacık ve bir temas aranır. Isıtma eşiği eğitsel bir kontroldür. Özel taslaklarda kimyasal kararlılık, yörüngeler, nükleer bozunma veya gerçek bir karışımın ürünleri hesaplanmaz. Elektron noktaları basitleştirilmiş dış katman ve bağ gösterimidir. Gerçek deney koşulları, tepkime hızı, rastgele karışımların ürünleri ve güvenli laboratuvar uygulamaları bu modellerden çıkarılamaz.
 
 ## Geliştirme
 
@@ -31,6 +42,7 @@ npm run preview
 ```sh
 npx playwright install chromium
 SITE=http://127.0.0.1:4173/ OFFLINE=1 npm run check:browser
+SITE=http://127.0.0.1:4173/ npm run check:free
 ```
 
 Yüklü bir Chromium kullanmak için `CHROMIUM` değişkenine çalıştırılabilir dosya yolunu ver. `SHOTS=1` seçeneği Linux'ta /tmp dizinine görüntü kaydeder. Derleme, göreli varlık adresleri ve hash tabanlı bağlantılar kullanır. main dalına gelen değişiklikler GitHub Actions testlerinden sonra Pages'e yayımlanır.

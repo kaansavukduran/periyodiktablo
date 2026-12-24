@@ -65,8 +65,8 @@ actions.progress = () =>
   );
 actions.help = () => {
   modal(
-    "Yardım ve ayarlar",
-    `<p>İlk ders için <b>Kimyanın Temeli</b> bölümünü aç. Bir kavrama dokunarak açıklamasını görebilirsin. Adım adım çalış, ardından üç soruyu yanıtla.</p>${btn("Kimya sözlüğü", "dictionary", "row")}${btn("İlerlemem", "progress", "row")}${btn("Formül okuyucu", "go:/sandbox/formul", "row")}<h3>İlerlemeyi taşı</h3><p>Verilerin bu tarayıcıda saklanır. Başka bir cihaza geçerken yedek al.</p>${btn("Yedek indir", "backup", "neutral")} ${btn("Yedek yükle", "restore", "neutral")}<input type="file" hidden id="file" accept=".json"><details><summary>Kaynaklar ve lisanslar</summary><p>Atom verileri <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>, standart atom ağırlıkları <a href="https://ciaaw.org/atomic-weights.htm">CIAAW</a>. Kimya içeriği için <a href="https://openstax.org/details/books/chemistry-2e">Chemistry 2e</a>. Şemalar öğretim amaçlıdır. Gerçek deney talimatı içermez.</p><a href="./Inter.txt">Inter · OFL</a> · <a href="./Three.txt">Three.js · MIT</a></details>`,
+    "Yardım ve ayarlar · 2.0",
+    `<p>İlk ders için <b>Kimyanın Temeli</b> bölümünü aç. Bir kavrama dokunarak açıklamasını görebilirsin. Adım adım çalış, ardından üç soruyu yanıtla.</p>${btn("Kimya sözlüğü", "dictionary", "row")}${btn("İlerlemem", "progress", "row")}${btn("Formül okuyucu", "go:/sandbox/formul", "row")}<h3>İlerlemeyi taşı</h3><p>Verilerin bu tarayıcıda saklanır. Başka bir cihaza geçerken yedek al.</p>${btn("Yedek indir", "backup", "neutral")} ${btn("Yedek yükle", "restore", "neutral")}<input type="file" hidden id="file" accept=".json"><details><summary>Kaynaklar ve lisanslar</summary><p>İzotop verileri <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA LiveChart</a>. Atom verileri <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>, standart atom ağırlıkları <a href="https://ciaaw.org/atomic-weights.htm">CIAAW</a>. Kimya içeriği için <a href="https://openstax.org/details/books/chemistry-2e">Chemistry 2e</a>. Şemalar öğretim amaçlıdır. Gerçek deney talimatı içermez.</p><a href="./Inter.txt">Inter · OFL</a> · <a href="./Three.txt">Three.js · MIT</a></details>`,
   );
   $<HTMLInputElement>("#file").onchange = (e) => {
     const file = (e.target as HTMLInputElement).files?.[0];
@@ -83,7 +83,21 @@ actions.dictionary = () => {
   const input = $<HTMLInputElement>("#dict");
   function filter() {
     $("#defs").innerHTML =
-      [...lessons]
+      [
+        ...lessons,
+        {
+          term: "İzoton",
+          def: "Nötron sayısı aynı, proton sayısı farklı çekirdeklerden biri. Örneğin helyum-7 ve berilyum-9.",
+        },
+        {
+          term: "İzobar",
+          def: "Kütle numarası aynı, proton sayısı farklı çekirdeklerden biri. Örneğin helyum-7 ve lityum-7.",
+        },
+        {
+          term: "Nükleer izomer",
+          def: "Proton ve nötron sayıları aynı kalırken farklı bir enerji durumunda bir süre kalan çekirdek.",
+        },
+      ]
         .sort((a, b) => a.term.localeCompare(b.term, "tr"))
         .filter((l) =>
           l.term
