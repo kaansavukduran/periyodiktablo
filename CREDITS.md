@@ -1,0 +1,14 @@
+# Kaynaklar ve lisanslar
+
+| Kaynak | Kullanım | Koşul |
+| --- | --- | --- |
+| [PubChem Periodic Table](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON) · NIH/NLM/NCBI | Atom numaraları, simgeler, sınıflandırma, kütle ve nötr atom katmanlarının temel verisi | Sayısal olgular ve yerel Türkçe açıklamalar. [Veri kaynağı notları](https://pubchem.ncbi.nlm.nih.gov/docs/copyright) |
+| [Inter](https://github.com/rsms/inter) · Rasmus Andersson ve Inter Project Authors | Fontsource üzerinden yerel WOFF2 dosyaları | SIL OFL 1.1 · [bildirim ve lisans](public/Inter.txt) |
+| [Three.js](https://threejs.org/) · Three.js authors | Moleküller ve OrbitControls | MIT · [bildirim ve lisans](public/Three.txt) |
+
+## Bilimsel notlar
+
+- Yerleşim 18 sütunlu kısa gösterimdir. Lantanitler ve aktinitler kendi dizilerindeki sırayla tanımlanır. Yarı metal sınıflandırması kaynaklara göre değişebilir. Sınıflar ve bağ örnekleri genel eğilimleri anlatır.
+- Standart ağırlıkların bir bölümü yuvarlanmıştır. [CIAAW standart atom ağırlıkları](https://ciaaw.org/atomic-weights.htm) daha ayrıntılı bilgi sağlar. Nötron sayısı belirli bir örnek izotop üzerinden hesaplanır. Geçiş metali iyonları için katmanlar yaklaşık gösterilir.
+- [NIST Chemistry WebBook · Su](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4) ve [IAPWS](https://iapws.org/) suyun faz verilerini incelemek için başvuru kaynaklarıdır. Şemada 0,5 / 1 / 2 atm için yaklaşık 81,6 / 100 / 120,6 °C kullanılır. Donma noktası bu aralıkta 0 °C kabul edilir. Gaz modeli bir mol için ideal gaz yasasını kullanır.
+- İleri okuma için [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e). Dersler, alıştırmalar, vektör şekilleri, simgeler ve ideal geometriler bu uygulama için oluşturuldu. Müzik uygulamasının masaüstü ve telefon görüntüleri gezinme ve yerleşim referansıdır.
