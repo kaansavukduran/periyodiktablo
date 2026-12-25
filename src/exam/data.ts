@@ -1,3 +1,4 @@
+import { practiceText } from "./practice.ts";
 import { tyt } from "./tyt.ts";
 import { ayt } from "./ayt.ts";
 
@@ -82,15 +83,71 @@ export const bank: Question[] = [
     };
   }),
 ];
+// Append rather than interleave to keep all 2.2 question IDs stable in backups.
+export const practice = practiceText.split("\n").map((row, lesson) => {
+  const [question, answers, why, hint] = row.split("|");
+  return {
+    id: bank.length + lesson,
+    lesson,
+    question,
+    options: answers.split(";"),
+    why,
+    hint,
+  };
+});
+bank.push(...practice);
+
+export type Paper = Stage | number;
+export type Draft = {
+  paper: Paper;
+  cursor: number;
+  items: { id: number; order: number[]; pick: number }[];
+};
 export type RecordBook = {
   done: number[];
   misses: number[];
   last: number;
   scores: { stage: Stage; right: number; wrong: number; blank: number }[];
+  drafts?: Draft[];
+  unitScores?: (number | null)[];
 };
+const valid = (n: number, len: number) =>
+  Number.isInteger(n) && n >= 0 && n < len;
+export const countFor = (stage: Paper) =>
+  typeof stage === "number"
+    ? units[stage].ids.length
+    : stage === "TYT"
+      ? 7
+      : 13;
+function validDraft(d: Draft) {
+  if (
+    !d ||
+    (d.paper !== "TYT" && d.paper !== "AYT" && !valid(d.paper, units.length))
+  )
+    return false;
+  const { items, paper, cursor } = d;
+  return (
+    Array.isArray(items) &&
+    items.length === countFor(paper) &&
+    valid(cursor, items.length) &&
+    items.every(
+      (t) =>
+        t &&
+        valid(t.id, bank.length) &&
+        valid(t.pick + 1, 6) &&
+        typeof t.pick === "number" &&
+        Array.isArray(t.order) &&
+        t.order.length === 5 &&
+        new Set(t.order).size === 5 &&
+        t.order.every((n) => valid(n, 5)) &&
+        (typeof paper === "number"
+          ? units[paper].ids.some((l) => practice[l].id === t.id)
+          : units[topics[bank[t.id].lesson].unit].stage === paper),
+    ) &&
+    new Set(items.map((t) => t.id)).size === items.length
+  );
+}
 export function validBook(b: RecordBook) {
-  const valid = (n: number, len: number) =>
-    Number.isInteger(n) && n >= 0 && n < len;
   return (
     b &&
     valid(b.last, topics.length) &&
@@ -99,17 +156,26 @@ export function validBook(b: RecordBook) {
     new Set(b.done).size === b.done.length &&
     Array.isArray(b.misses) &&
     b.misses.every((n) => valid(n, bank.length)) &&
+    (b.drafts === undefined ||
+      (Array.isArray(b.drafts) &&
+        b.drafts.every(validDraft) &&
+        new Set(b.drafts.map((d) => d.paper)).size === b.drafts.length)) &&
+    (b.unitScores === undefined ||
+      (Array.isArray(b.unitScores) &&
+        b.unitScores.length <= units.length &&
+        b.unitScores.every(
+          (n, i) => n === null || valid(n, countFor(i) + 1),
+        ))) &&
     Array.isArray(b.scores) &&
     b.scores.every(
       (s) =>
         s &&
         ["TYT", "AYT"].includes(s.stage) &&
         [s.right, s.wrong, s.blank].every((n) => valid(n, 14)) &&
-        s.right + s.wrong + s.blank === (s.stage === "TYT" ? 7 : 13),
+        s.right + s.wrong + s.blank === countFor(s.stage),
     )
   );
 }
-export const countFor = (stage: Stage) => (stage === "TYT" ? 7 : 13);
 export function shuffled<T>(xs: T[]) {
   const a = [...xs];
   for (let i = a.length - 1; i > 0; i--) {
@@ -122,7 +188,7 @@ export function sample(stage: Stage, first: boolean) {
   const pool = bank.filter(
     (q) =>
       units[topics[q.lesson].unit].stage === stage &&
-      (!first || q.id >= topics.length),
+      (!first || (q.id >= topics.length && q.id < practice[0].id)),
   );
   return shuffled(pool).slice(0, countFor(stage));
 }

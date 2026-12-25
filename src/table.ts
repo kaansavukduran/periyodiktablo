@@ -1,3 +1,4 @@
+import { challengeLink } from "./familyQuiz.ts";
 import { clues } from "./clues.ts";
 import { families } from "./families.ts";
 import { nuclearPanel } from "./compare.ts";
@@ -54,7 +55,7 @@ function familyGuide() {
   return `<section class="families"><h2 tabindex="-1">Renkler ne anlatıyor?</h2>
  <p>Tablo proton sayısına göre sıralanır. Dış elektronların düzeni belirli aralıklarla tekrar eder. Bu yüzden aynı sütundaki elementler çoğu zaman benzer bağlar kurar.</p>
  <p>Renkler benzer özellikleri bir araya getirir. Bir renk birkaç sütunu kapsayabilir. Bir renge bakarak elementin elektriği iletip iletmeyeceğini veya nasıl bağ kuracağını tahmin edebilirsin. Elektron alıp veren atom yük kazanır. Buna <b>iyon</b> denir.</p>
- <div class="familyRows">${families.map((f, i) => `<details id="family${i}" ${filter === i ? "open" : ""} style="--family:${colors[i]}"><summary><b>${cats[i]} ${icon("down")}</b>${f.fact}</summary><small>${f.where}</small><p>${f.use}</p><p>${f.extra}</p><div class="stackRow">${btn("Tabloda göster", "showClass:" + i, "link")}${btn(elements[f.example - 1].name + " örneği", "element:" + f.example, "neutral")}</div></details>`).join("")}</div>
+ ${challengeLink()}<div class="familyRows">${families.map((f, i) => `<details id="family${i}" ${filter === i ? "open" : ""} style="--family:${colors[i]}"><summary><b>${cats[i]} ${icon("down")}</b>${f.fact}</summary><small>${f.where}</small><p>${f.use}</p><p>${f.extra}</p>${btn(icon("target") + " Karşılaştır ve tahmin et", "pair:" + i, "link")}<div class="stackRow">${btn("Tabloda göster", "showClass:" + i, "link")}${btn(elements[f.example - 1].name + " örneği", "element:" + f.example, "neutral")}</div></details>`).join("")}</div>
  <small>Bu renkler genel eğilimleri gösterir. Çok ağır ve kısa ömürlü elementlerin bazı özellikleri tahmine dayanır.</small>${btn("TYT · Element ailelerini çalış " + icon("next"), "go:/tyt/11", "link")}</section>`;
 }
 actions.showClass = (a) => {

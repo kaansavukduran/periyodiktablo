@@ -1,0 +1,60 @@
+.atomPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  padding: 14px 6px;
+  row-gap: 12px;
+}
+.atomPair > div + div {
+  border-left: 1px solid #d5ccbd;
+}
+.atomPair small {
+  display: block;
+  font-size: 0.81rem;
+}
+.atomPair svg {
+  display: block;
+  width: 100%;
+  max-width: 165px;
+  margin: auto;
+}
+.atomPair span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-block;
+}
+.atomPair span + span {
+  margin-left: 2px;
+}
+.atomPair > small {
+  grid-column: 1/-1;
+}
+.atomPair > small b,
+.atomPair .outer {
+  color: #aa3714;
+  font-weight: 760;
+}
+#pairResult p {
+  margin-bottom: 14px;
+}
+#pairResult:empty {
+  display: none;
+}
+.pairLink {
+  text-align: left;
+}
+.pairLink small {
+  display: inline-block;
+  margin-left: 6px;
+}
+@media (max-width: 390px) {
+  .atomPair span {
+    font-size: 0.73rem;
+  }
+  .atomPair span + span {
+    margin-left: 0;
+  }
+  .atomPair small {
+    font-size: 0.73rem;
+  }
+}

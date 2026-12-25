@@ -1,7 +1,8 @@
+import { families } from "./families.ts";
 import { applicationQuestions } from "./lessons.ts";
 import "@fontsource-variable/inter/index.css";
 import "./styles.css";
-import { lessons, units, elements } from "./core.ts";
+import { lessons, units, elements, cats } from "./core.ts";
 import {
   main,
   $,
@@ -69,7 +70,7 @@ actions.progress = () =>
   );
 actions.help = () => {
   modal(
-    "Yardım ve ayarlar · 2.2",
+    "Yardım ve ayarlar · 2.3",
     `<p>İlk ders için <b>Kimyanın Temeli</b> bölümünü aç. Bir kavrama dokunarak açıklamasını görebilirsin. Adım adım çalış, ardından üç soruyu yanıtla.</p>${btn("Kimya sözlüğü", "dictionary", "row")}${btn("İlerlemem", "progress", "row")}${btn("Formül atölyesi", "go:/sandbox/formul", "row")}<h3>İlerlemeyi taşı</h3><p>Verilerin bu tarayıcıda saklanır. Başka bir cihaza geçerken yedek al.</p>${btn("Yedek indir", "backup", "neutral")} ${btn("Yedek yükle", "restore", "neutral")}<input type="file" hidden id="file" accept=".json"><details><summary>Kaynaklar ve lisanslar</summary><p>İzotop verileri <a href="https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html">IAEA LiveChart</a>. Atom verileri <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/">PubChem</a>, standart atom ağırlıkları <a href="https://ciaaw.org/atomic-weights.htm">CIAAW</a>. Kimya içeriği için <a href="https://openstax.org/details/books/chemistry-2e">Chemistry 2e</a>. Şemalar öğretim amaçlıdır. Gerçek deney talimatı içermez.</p><a href="./Inter.txt">Inter · OFL</a> · <a href="./Three.txt">Three.js · MIT</a></details>`,
   );
   $<HTMLInputElement>("#file").onchange = (e) => {
@@ -89,6 +90,10 @@ actions.dictionary = () => {
     $("#defs").innerHTML =
       [
         ...lessons,
+        ...families.map((f, i) => ({
+          term: cats[i],
+          def: f.fact + " " + f.use,
+        })),
         {
           term: "Peroksit grubu",
           def: "Birbirine tek bağla bağlı iki oksijenden oluşan –O–O– grubu. Hidrojen peroksitte iki ucuna birer H bağlıdır.",

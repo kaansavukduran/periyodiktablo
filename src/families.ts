@@ -68,7 +68,7 @@ export const families = [
     where: "57–71 · 6. periyodun altta gösterilen bölümü",
     example: 60,
     fact: "Alttaki ilk sırada yer alan 15 metaldir. İç katmanları dolarken dış elektron düzenleri benzer kaldığı için benzer bağlar kurarlar.",
-    use: "Çoğu +3 yüklü iyon oluşturur. Bir karışımda aynı şekilde tepkimeye girdiklerinde onları birbirinden ayırmak zorlaşır. İç elektronlar ise manyetik ve optik özellikleri etkiler. Neodimyum güçlü kulaklık mıknatıslarında kullanılır.",
+    use: "Çoğu +3 yüklü iyon oluşturur. Bir karışımda aynı şekilde tepkimeye girdiklerinde onları birbirinden ayırmak zorlaşır. İç elektronlar ise manyetik ve optik özellikleri etkiler. Neodim (neodimyum) güçlü kulaklık mıknatıslarında kullanılır.",
     extra:
       "Bu dizi adını ilk üyesi lantandan alır ve lütesyumla biter. Ana tabloda baryum (56) ile hafniyum (72) arasına girerler. Tablo çok genişlemesin diye aşağı alınmışlardır.",
   },
@@ -79,5 +79,92 @@ export const families = [
     use: "Örneğin uranyum zamanla bir dizi değişim geçirerek kurşuna dönüşür. Bilim insanları bir kristaldeki uranyum ve kurşun miktarlarını karşılaştırarak kristalin yaşını hesaplayabilir.",
     extra:
       "Aktinyumdan lavrensiyuma uzanan bu sıra radyum (88) ile rutherfordiyum (104) arasına girer. Çekirdeğin kararsızlığı ile atomun elektron alıp vererek bağ kurması ayrı olaylardır.",
+  },
+];
+
+// Compare each family's example with a second neutral atom.
+export const comparisons = [
+  {
+    other: 12,
+    question: "Hangi atom bir elektron verince en dış katmanı dolu olur?",
+    choices: ["Sodyum", "Magnezyum", "İkisi de"],
+    why: "Sodyum 2 · 8 · 1 dizilimindeki tek dış elektronunu verdiğinde 2 · 8 kalır. Magnezyum bir verirse dışarıda hâlâ bir elektron vardır. Bu yüzden Na⁺ ve Mg²⁺ görürüz.",
+  },
+  {
+    other: 19,
+    question: "Hangisinin klorüründe bir metal iyonuna iki Cl⁻ düşer?",
+    choices: ["Kalsiyum", "Potasyum", "İkisinin de"],
+    why: "Kalsiyum iki dış elektronunu verdiğinde Ca²⁺ kalır. İki eksi yük gerektiği için CaCl₂ yazılır. Potasyumda bir dış elektron vardır, KCl yeterlidir.",
+  },
+  {
+    other: 13,
+    question:
+      "FeCl₃ ve AlCl₃ içinde iki metalin de yükseltgenme basamağı +3. Demirin en dışında yalnızca iki elektron var. Üçüncü elektron nereden gelebilir?",
+    choices: [
+      "İçteki 3d elektronları da katılabilir",
+      "Demirin üç dış elektronu var",
+      "Demir proton verir",
+    ],
+    why: "Demirin en dışında 2 elektron görünür. Bir alt katmandaki 3d elektronlarının enerjisi de yakındır. Demir +2 ve +3 gibi farklı yüklere ulaşabilir. Alüminyumda en dıştaki 3 elektron yaygın +3 yükünü açıklar.",
+  },
+  {
+    other: 50,
+    question:
+      "Alüminyum ve kalay aynı renkte. Mutlaka aynı yüklü iyonları mı oluştururlar?",
+    choices: [
+      "Hayır, renk birden çok grubu kapsıyor",
+      "Evet, ikisi de hep +3",
+      "Evet, ikisi de hep +4",
+    ],
+    why: "İkisi de metaldir ama farklı sütunlardadır. Alüminyum çoğu bileşiğinde +3 iken kalay +2 ya da +4 olabilir. Bu yüzden SnCl₂ ve SnCl₄ farklı bileşiklerdir.",
+  },
+  {
+    other: 29,
+    question:
+      "Bir çipte elektrik akışını kontrollü biçimde açıp kapamak için hangisinin yarı iletken özelliğinden yararlanılır?",
+    choices: ["Silisyum", "Bakır", "İkisi de yalıtkandır"],
+    why: "Saf silisyumun iletkenliği çok az başka atom eklenerek ayarlanabilir. Bakırın elektriği iyi iletmesi ise çipteki bağlantı yolları için yararlıdır.",
+  },
+  {
+    other: 16,
+    question:
+      "Oksijen ve kükürt neden H₂O ve H₂S gibi benzer formüllü moleküller kurabilir?",
+    choices: [
+      "İkisinin de altı dış elektronu var",
+      "Katman sayıları aynı",
+      "Proton sayıları eşit",
+    ],
+    why: "İki atomun da dış katmanında altı elektron bulunur. Bu örneklerde iki hidrojenle birer çift paylaşarak çevrelerinde sekiz elektrona ulaşırlar. Kükürt başka bağ düzenleri de kurabilir.",
+  },
+  {
+    other: 18,
+    question: "Hangisi bir elektron alınca argonun elektron dizilimine ulaşır?",
+    choices: ["Klor", "Argon", "İkisi de"],
+    why: "Klorun 17 protonu ve 17 elektronu vardır. Bir elektron alınca 2 · 8 · 8 dizilimli Cl⁻ oluşur. Proton sayısı değişmediği için atom hâlâ klordur. Argonun 18 protonu vardır.",
+  },
+  {
+    other: 10,
+    question:
+      "Helyumun dış katmanında 2, neonunkinde 8 elektron var. Nasıl aynı sınıfta olabilirler?",
+    choices: [
+      "İkisinin de dış katmanı dolu",
+      "İkisi de iki elektron vermeli",
+      "Atom kütleleri eşit",
+    ],
+    why: "İlk katman en fazla iki elektron alır. Helyum için iki yeterlidir. Neonun ikinci katmanını sekiz elektron doldurur. Bu iki gazın da normal koşullarda tepkimeye girme eğilimi çok düşüktür.",
+  },
+  {
+    other: 62,
+    question:
+      "Neodim ve samaryumun katmanlarındaki elektronları karşılaştır. Elektron sayısındaki fark nerede görülüyor?",
+    choices: ["İçteki dördüncü katmanda", "En dışta", "İlk katmanda"],
+    why: "İçten dışa saydığında dördüncü değer 22’den 24’e çıkar. Son iki değer ise 8 ve 2 kalır. Bu benzer dış düzen, lantanitlerin kimyasal açıdan neden birbirine benzediğini açıklar. İçteki elektronlar manyetik özellikleri etkiler.",
+  },
+  {
+    other: 60,
+    question:
+      "İki metalin de en dışında iki elektron var. Hangisinin sınıfındaki bütün elementler radyoaktiftir?",
+    choices: ["Uranyumun", "Neodimin", "İkisinin de"],
+    why: "Uranyum aktinittir. Tüm aktinitlerin çekirdekleri kararsızdır. Neodim bir lantanit örneğidir ve kararlı izotopları vardır. Radyoaktifliği dış elektron sayısından çıkaramayız.",
   },
 ];

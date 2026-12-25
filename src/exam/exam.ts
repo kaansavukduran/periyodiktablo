@@ -5,7 +5,6 @@ import {
   icon,
   $,
   state,
-  go,
   modal,
   dlg,
   main,
@@ -21,6 +20,9 @@ import {
   sample,
   shuffled,
   countFor,
+  practice,
+  type Draft,
+  type Paper,
   type Stage,
   type Question,
   type RecordBook,
@@ -31,6 +33,9 @@ import "./exam.css";
 let combined = false,
   current = 0,
   step = 0,
+  extra = false,
+  previous = -1,
+  previousOrder: number[] = [],
   answer = -1,
   order: number[] = [];
 const route = () => (combined ? "tyt-ayt" : "tyt");
@@ -85,9 +90,9 @@ actions.xList = () => {
 actions.xInfo = () =>
   modal(
     "YKS’ye nasıl çalışırım?",
-    `<p>Önce konuyu oku, çözümlü örneği adım adım incele ve soruyu yanıtla. Doğru cevapladığın ders işaretlenir. Tüm dersler baştan açık.</p>
+    `<p>Önce konuyu oku, çözümlü örneği adım adım incele ve soruyu yanıtla. Ders sorusunu doğru cevaplayınca ders işaretlenir. Pekiştir ile ikinci bir soru çözebilirsin. İpucunu gerektiğinde aç. Tüm dersler baştan açık.</p>
 <p>TYT ilk ${boundary} dersi kapsar. TYT-AYT yolunda aynı ilerlemeyle devam edip ${topics.length - boundary} ileri derse geçersin. Numaralar iki bölümde de aynı konuyu gösterir.</p>
-<p>Denemede her dört yanlış bir doğruyu götürür. Boşlar neti değiştirmez. Yanlış ve boş sorular tekrar listene eklenir. Sonuçlar, tamamlanan dersler ve tekrar listen bu cihazda saklanır.</p>
+<p>Denemede her dört yanlış bir doğruyu götürür. Boşlar neti değiştirmez. Yanlış ve boş sorular tekrar listene eklenir. Denemeler, ünite testleri ve ders ilerlemen bu cihazda saklanır. Kapatıp Deneme menüsünden yarım kalan testlerine dönebilirsin.</p>
 <p>Ünite sırası için <a href="https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf" target="_blank" rel="noopener">MEB 2027 YKS konu ve kazanımları</a> belgesinin kimya bölümünü esas aldık. TYT ve AYT ayrımı çalışma önerisidir. Sorular bu uygulama için hazırlandı.</p>`,
   );
 function header() {
@@ -144,6 +149,44 @@ function actionBar() {
   }
   return `<div class="xFoot">${prev}${next}</div>`;
 }
+main.addEventListener(
+  "toggle",
+  (e) => {
+    const target = e.target;
+    if (
+      target instanceof HTMLDetailsElement &&
+      target.open &&
+      target.matches(".xHint")
+    ) {
+      target.scrollIntoView({ block: "nearest" });
+    }
+  },
+  true,
+);
+function question() {
+  const q = extra ? practice[current] : topics[current];
+  const hint =
+    extra && answer < 0
+      ? `<details class="xHint"><summary>${icon("bulb")} İpucu</summary><p>${practice[current].hint}</p></details>`
+      : "";
+  const select = `<div class="xPair" role="group" aria-label="Alıştırma">${["Ders sorusu", "Pekiştir"].map((label, i) => btn(label, "xChoice:" + i, +extra === i ? "on" : "")).join("")}</div>`;
+  const feedback =
+    answer < 0
+      ? ""
+      : `<p role="status" class="xWhy"><b class="${answer === 0 ? "good" : "bad"}">${answer !== 0 ? "Çözümü incele." : extra ? "Doğru, aynı kuralı yeni bir örneğe uyguladın." : "Doğru, ders tamamlandı."}</b> ${q.why}</p>`;
+  const suggest =
+    answer === 0
+      ? `<div class="xSuggest">${!extra ? btn("Yeni bir soruyla pekiştir " + icon("next"), "xChoice:1", "link") : !complete(current) ? btn("Ders sorusuna dön", "xChoice:0", "link") : ""}${units[topics[current].unit].ids.at(-1) === current ? btn("Ünite testini çöz", "xStart:" + topics[current].unit, "neutral") : ""}</div>`
+      : "";
+  return (
+    select +
+    `<h3>${q.question}</h3>` +
+    hint +
+    answers(q, order, answer, "xAnswer", answer >= 0) +
+    feedback +
+    suggest
+  );
+}
 function lesson() {
   const t = topics[current];
   const related =
@@ -163,7 +206,7 @@ function lesson() {
   return `<small>${stageOf(current)} · ${units[t.unit].title}</small>
  <h2 tabindex="-1">${t.title}</h2>
  <div class="tabs">${["Konu", "Çözümlü örnek", "Soru"].map((s, i) => btn(s, "xStep:" + i, step === i ? "active" : "")).join("")}</div>
- <div class="xReading">${step === 0 ? `<p>${t.intro}</p>${visual(t.id + 1)}<p>${t.concept}</p>${related}` : step === 1 ? solvedExample() : `<h3>${t.question}</h3>${answers(t, order, answer, "xAnswer", answer >= 0)}${answer < 0 ? "" : `<p role="status" class="xWhy"><b class="${answer === 0 ? "good" : "bad"}">${answer === 0 ? "Doğru, ders tamamlandı." : "Çözümü incele."}</b> ${t.why}</p>`}`}</div>
+ <div class="xReading">${step === 0 ? `<p>${t.intro}</p>${visual(t.id + 1)}<p>${t.concept}</p>${related}` : step === 1 ? solvedExample() : question()}</div>
  ${actionBar()}`;
 }
 function render() {
@@ -184,10 +227,17 @@ export function exam(section: string, arg: string) {
   const resumed = b.last < max() ? b.last : nextUnfinished(0, max());
   current =
     Number.isInteger(+arg) && +arg >= 1 && +arg <= max() ? +arg - 1 : resumed;
-  if (!arg && complete(current) && progress(max()) < max())
-    current = nextUnfinished(0, max());
+  if (!arg && complete(current) && progress(max()) < max()) {
+    current = topics.findIndex(
+      (t) => t.id > current && t.id < max() && !complete(t.id),
+    );
+    if (current === -1) current = nextUnfinished(0, max());
+  }
   b.last = current;
   step = 0;
+  extra = false;
+  previous = -1;
+  previousOrder = shuffled([0, 1, 2, 3, 4]);
   answer = -1;
   order = shuffled([0, 1, 2, 3, 4]);
   render();
@@ -199,6 +249,13 @@ function update() {
 }
 actions.xStep = (a) => {
   step = +a;
+  update();
+};
+actions.xChoice = (v) => {
+  if (+extra === +v) return;
+  extra = !extra;
+  [previous, answer] = [answer, previous];
+  [previousOrder, order] = [order, previousOrder];
   update();
 };
 actions.xRetry = () => {
@@ -214,78 +271,152 @@ function track(id: number, ok: boolean) {
 actions.xAnswer = (a) => {
   if (answer !== -1) return;
   answer = +a;
-  if (!answer && !complete(current)) book().done.push(current);
-  track(current, !answer);
+  if (!extra && !answer && !complete(current)) book().done.push(current);
+  track(extra ? practice[current].id : current, !answer);
   save();
   render();
   $(".xWhy").scrollIntoView({ block: "nearest" });
 };
 const summaryLine = (s: RecordBook["scores"][number]) =>
   `${s.stage} · ${s.right} doğru · ${s.wrong} yanlış · ${s.blank} boş · ${fmt(s.right - s.wrong / 4)} net`;
+const draftFor = (paper: Paper) =>
+  book().drafts?.find((d) => d.paper === paper);
+function testLink(paper: Paper, label: string, cls = "row") {
+  const draft = draftFor(paper);
+  const score = typeof paper === "number" ? book().unitScores?.[paper] : null;
+  const detail = draft
+    ? `Devam et · ${draft.cursor + 1}/${draft.items.length}`
+    : score != null
+      ? `Son sonuç · ${score}/${countFor(paper)} doğru`
+      : `${countFor(paper)} soru`;
+  return btn(
+    `<span>${label} · ${detail}</span>${icon("next")}`,
+    "xStart:" + paper,
+    cls,
+  );
+}
 actions.xPractice = () => {
   const old = book()
     .scores.filter((s) => combined || s.stage === "TYT")
     .slice(0, 5);
+  const unit = topics[current].unit;
+  const others = units
+    .map((u, i) => i)
+    .filter((i) => i !== unit && (combined || units[i].stage === "TYT"));
+  const unfinished = others.filter((i) => draftFor(i));
+  const rest = others.filter((i) => !draftFor(i));
   modal(
-    "Mini deneme",
-    `<p>Çözümler tur sonunda açılır. Her dört yanlış bir doğruyu götürür. İlk turda yeni sorular, sonraki turlarda karışık tekrarlar gelir.</p>
- ${(combined ? (["TYT", "AYT"] as Stage[]) : (["TYT"] as Stage[])).map((s) => btn(`${s} Kimya · ${countFor(s)} soru ${icon("next")}`, "xStart:" + s, "primary")).join("")}
+    "Deneme ve ünite testleri",
+    `<p>Çözümler tur sonunda açılır. Her dört yanlış bir doğruyu götürür. Yarım bıraktığın testlere buradan devam edebilirsin.</p>
+ ${testLink("TYT", "TYT Kimya", "primary")}${combined ? testLink("AYT", "AYT Kimya", "primary") : ""}
  ${misses().length ? btn("Yanlış ve boşları çöz (" + misses().length + ")", "xStart:review", "neutral") : ""}
+ <h3>Ünite testi</h3><small>Her dersten bir pekiştirme sorusu. İpuçları yalnızca derste görünür.</small>
+ ${testLink(unit, units[unit].title)}
+ ${unfinished.map((i) => testLink(i, units[i].title)).join("")}
+ ${rest.length ? `<details><summary>Diğer üniteler</summary>${rest.map((i) => testLink(i, units[i].title)).join("")}</details>` : ""}
  ${old.length ? "<h3>Son denemeler</h3>" + old.map((s) => "<small>" + summaryLine(s) + "</small>").join("") : ""}`,
   );
 };
-let test: { q: Question; order: number[]; pick: number }[] = [],
+let test: Draft["items"] = [],
   cursor = 0,
-  stage: Stage | "review" = "review";
+  stage: Paper | "review" = "review";
 actions.xStart = (s) => {
-  stage = s as typeof stage;
-  const qs =
-    stage === "review"
-      ? misses().map((i) => bank[i])
-      : sample(stage, !book().scores.some((item) => item.stage === s));
-  if (!qs.length) return;
-  test = qs.map((q) => ({ q, order: shuffled([0, 1, 2, 3, 4]), pick: -1 }));
-  cursor = 0;
+  stage = s === "review" || s === "TYT" || s === "AYT" ? s : +s;
+  const draft = stage === "review" ? null : draftFor(stage);
+  if (draft) {
+    test = draft.items;
+    cursor = draft.cursor;
+  } else {
+    const qs =
+      stage === "review"
+        ? misses().map((i) => bank[i])
+        : typeof stage === "number"
+          ? shuffled(units[stage].ids.map((id) => practice[id]))
+          : sample(stage, !book().scores.some((item) => item.stage === stage));
+    if (!qs.length) return;
+    test = qs.map((q) => ({
+      id: q.id,
+      order: shuffled([0, 1, 2, 3, 4]),
+      pick: -1,
+    }));
+    cursor = 0;
+    if (stage !== "review") {
+      (book().drafts ??= []).push({ paper: stage, items: test, cursor });
+      save();
+    }
+  }
   showQuiz();
 };
-function showQuiz() {
-  const { q, order, pick } = test[cursor];
-  modal(
-    stage === "review" ? "Tekrar" : stage + " Kimya",
-    `<div class="bar"><b>Soru ${cursor + 1} / ${test.length}</b>${btn("Boş bırak", "xPick:-1", "link")}</div><h3>${q.question}</h3>${answers(q, order, pick, "xPick")}
- <div class="bar">${btn("Geri", "xMove:-1", "neutral", "", !cursor)}${cursor === test.length - 1 ? btn("Sonuçları gör", "xFinish", "primary") : btn("Sonraki " + icon("next"), "xMove:1", "primary")}</div><small>${test.filter((t) => t.pick === -1).length} boş · Bu pencereyi kapatırsan tur sona erer.</small>`,
-  );
+function quizStatus() {
+  const blank = test.filter((t) => t.pick === -1).length;
+  return `${blank} boş · ${stage === "review" ? "Tekrarı kapatırsan önceki listen korunur." : "Kapatıp Deneme’den devam edebilirsin."}`;
 }
-actions.xMove = (v) => {
-  cursor += +v;
-  showQuiz();
-};
-actions.xPick = (v) => {
-  test[cursor].pick = +v;
+function showQuiz() {
+  const { id, order, pick } = test[cursor],
+    q = bank[id];
+  modal(
+    stage === "review"
+      ? "Tekrar"
+      : typeof stage === "number"
+        ? units[stage].title
+        : stage + " Kimya",
+    `<div class="bar"><b>Soru ${cursor + 1} / ${test.length}</b>${btn("Boş bırak", "xPick:-1", "link")}</div><h3>${q.question}</h3>${answers(q, order, pick, "xPick")}
+ <div class="bar">${btn("Geri", "xMove:-1", "neutral", "", !cursor)}${cursor === test.length - 1 ? btn("Sonuçları gör", "xFinish", "primary") : btn("Sonraki " + icon("next"), "xMove:1", "primary")}</div>
+ <small id="xStatus">${quizStatus()}</small>
+ <div role="group" class="xJump" aria-label="Sorular">${test.map((t, i) => btn(String(i + 1) + (t.pick === -1 ? "" : icon("check")), "xJump:" + i, i === cursor ? "active" : "", "Soru " + (i + 1) + (t.pick === -1 ? ", boş" : ", işaretli"))).join("")}</div>`,
+  );
+  markChoice();
+}
+function markChoice() {
+  const pick = test[cursor].pick;
   dlg.querySelectorAll<HTMLElement>(".xAnswers button").forEach((b) => {
-    const selected = b.dataset.do === "xPick:" + v;
+    const selected = b.dataset.do === "xPick:" + pick;
     b.classList.toggle("on", selected);
     b.setAttribute("aria-pressed", String(selected));
   });
-  $("dialog .inside > small").textContent =
-    test.filter((t) => t.pick === -1).length +
-    " boş · Bu pencereyi kapatırsan tur sona erer.";
+}
+actions.xJump = (v) => {
+  cursor = +v;
+  if (stage !== "review") {
+    draftFor(stage)!.cursor = cursor;
+    save();
+  }
+  showQuiz();
+};
+actions.xMove = (v, t) => actions.xJump(String(cursor + +v), t);
+actions.xPick = (v) => {
+  test[cursor].pick = +v;
+  if (stage !== "review") save();
+  markChoice();
+  $("#xStatus").textContent = quizStatus();
+  const button = $(".xJump .active");
+  button.innerHTML = String(cursor + 1) + (+v === -1 ? "" : icon("check"));
+  button.setAttribute(
+    "aria-label",
+    "Soru " + (cursor + 1) + (+v === -1 ? ", boş" : ", işaretli"),
+  );
 };
 actions.xFinish = () => {
   const right = test.filter((t) => t.pick === 0).length,
     blank = test.filter((t) => t.pick === -1).length,
     wrong = test.length - right - blank;
-  for (const item of test) track(item.q.id, item.pick === 0);
-  if (stage !== "review")
-    book().scores = [{ stage, right, blank, wrong }, ...book().scores].slice(
-      0,
-      30,
-    );
+  for (const item of test) track(item.id, item.pick === 0);
+  const b = book();
+  if (stage !== "review") {
+    b.drafts = b.drafts?.filter((d) => d.paper !== stage);
+    if (typeof stage === "number") (b.unitScores ??= [])[stage] = right;
+    else b.scores = [{ stage, right, blank, wrong }, ...b.scores].slice(0, 30);
+  }
   save();
   modal(
     "Sonuçlar",
     `<h3>${fmt(right - wrong / 4)} net · ${test.length} soru</h3><p>${right} doğru · ${wrong} yanlış · ${blank} boş</p>
- ${test.map(({ q, pick }, i) => `<details><summary class="${pick === 0 ? "good" : "bad"}">${i + 1}. ${pick === -1 ? "Boş" : pick === 0 ? "Doğru" : "Yanlış"} · ${topics[q.lesson].title}</summary><p>${q.question}</p>${pick > 0 ? `<p>Seçimin · ${q.options[pick]}</p>` : ""}<p><b>Doğru cevap · ${q.options[0]}</b></p><p>${q.why}</p>${btn("Konuyu incele", "go:" + path(q.lesson), "link")}</details>`).join("")}
+ ${test
+   .map(({ id, pick }, i) => {
+     const q = bank[id];
+     return `<details><summary class="${pick === 0 ? "good" : "bad"}">${i + 1}. ${pick === -1 ? "Boş" : pick === 0 ? "Doğru" : "Yanlış"} · ${topics[q.lesson].title}</summary><p>${q.question}</p>${pick > 0 ? `<p>Seçimin · ${q.options[pick]}</p>` : ""}<p><b>Doğru cevap · ${q.options[0]}</b></p><p>${q.why}</p>${btn("Konuyu incele", "go:" + path(q.lesson), "link")}</details>`;
+   })
+   .join("")}
  ${misses().length ? btn("Eksiklerimi çalış", "xStart:review", "primary") : ""}${btn("Kapat", "close", "neutral")}`,
   );
   $(".xHeader").innerHTML = header();

@@ -77,6 +77,7 @@ type Save = {
   version: 1;
   room?: Room;
   exam?: RecordBook;
+  families?: number[];
   updated?: number;
   lesson: number;
   done: number[];
@@ -125,6 +126,10 @@ export function validBoard(b: Board) {
 function valid(x: Save) {
   return (
     x?.version === 1 &&
+    (x.families === undefined ||
+      (Array.isArray(x.families) &&
+        new Set(x.families).size === x.families.length &&
+        x.families.every((n) => Number.isInteger(n) && n >= 0 && n < 10))) &&
     (x.exam === undefined || validBook(x.exam)) &&
     (x.room === undefined || validRoom(x.room)) &&
     (x.updated === undefined || Number.isSafeInteger(x.updated)) &&

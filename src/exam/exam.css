@@ -570,3 +570,53 @@ header nav .shortName {
     gap: 14px;
   }
 }
+.xPair,
+.xJump,
+.xSuggest {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.xPair button,
+.xJump button {
+  border: 1px solid var(--rule);
+  color: var(--body);
+  min-width: 44px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+}
+.xPair button.on,
+.xJump button.active {
+  background: #ff824914;
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.xJump button {
+  padding: 6px;
+  gap: 2px;
+}
+.xJump .icon {
+  width: 14px;
+  color: var(--ok);
+}
+.xHint summary {
+  color: var(--orange);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.91rem;
+}
+.xHint summary::after {
+  content: "+";
+  margin-left: auto;
+}
+.xHint[open] summary::after {
+  content: "−";
+}
+.xHint p {
+  font-size: 0.94rem;
+  padding-bottom: 12px;
+}
+.xSuggest:empty {
+  display: none;
+}

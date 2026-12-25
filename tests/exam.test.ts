@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   topics,
+  practice,
   bank,
   units,
   boundary,
@@ -9,7 +10,7 @@ import {
   validBook,
   countFor,
 } from "../src/exam/data.ts";
-import { families } from "../src/families.ts";
+import { families, comparisons } from "../src/families.ts";
 import { cats, elements, lessons } from "../src/core.ts";
 
 test("Each table colour has an example in its own family", () => {
@@ -34,7 +35,7 @@ test("Courses are ordered and all questions, examples and links are complete", (
     assert.ok(t.example.every((s) => s.trim()));
     assert.ok(t.related === 0 || lessons[t.related - 1]);
   }
-  assert.equal(bank.length, 107);
+  assert.equal(bank.length, 194);
   assert.equal(new Set(bank.map((q) => q.question)).size, bank.length);
   bank.forEach((q, i) => {
     assert.equal(i, q.id);
@@ -53,7 +54,7 @@ test("First mini exams use separate questions, later exams stay in their stage",
         qs.every(
           (q) =>
             units[topics[q.lesson].unit].stage === stage &&
-            (!first || q.id >= topics.length),
+            (!first || (q.id >= topics.length && q.id < 107)),
         ),
       );
     }
@@ -70,8 +71,53 @@ test("Exam backups reject unknown questions, duplicate lessons and incorrect sco
   for (const change of [
     { last: 87 },
     { done: [0, 0] },
-    { misses: [107] },
+    { misses: [bank.length] },
     { scores: [{ ...book.scores[0], blank: 2 }] },
   ])
     assert.ok(!validBook({ ...book, ...change }));
+});
+test("All families have two different atoms and an explained comparison", () => {
+  assert.equal(comparisons.length, cats.length);
+  comparisons.forEach((c, i) => {
+    assert.ok(elements[c.other - 1] && c.other !== families[i].example);
+    assert.equal(new Set(c.choices).size, 3);
+    assert.ok(c.question && c.why);
+  });
+});
+test("Practice questions have hints and do not replace old review IDs", () => {
+  assert.equal(practice.length, topics.length);
+  assert.equal(bank[106].lesson, 83);
+  practice.forEach((q, i) => {
+    assert.equal(q.lesson, i);
+    assert.equal(q.id, 107 + i);
+    assert.ok(q.hint.length > 14);
+  });
+});
+test("Only complete, resumable tests with matching stages and valid answers are restored", () => {
+  const data = {
+    last: 1,
+    done: [],
+    misses: [192],
+    scores: [],
+    unitScores: [null, 2],
+  };
+  const items = units[0].ids.map((i) => ({
+    id: practice[i].id,
+    order: [4, 3, 1, 2, 0],
+    pick: -1,
+  }));
+  const draft = { paper: 0, cursor: 4, items };
+  assert.ok(validBook({ ...data, drafts: [draft] }));
+  for (const change of [
+    { cursor: items.length },
+    { paper: 1 },
+    { items: items.slice(1) },
+    { items: [...items].fill(items[0]) },
+    ...[{ order: [1, 1, 2, 3, 4] }, { id: 4 }, { pick: 5 }, { pick: null }].map(
+      (c) => ({ items: [{ ...items[0], ...c }, ...items.slice(1)] }),
+    ),
+  ])
+    assert.ok(!validBook({ ...data, drafts: [{ ...draft, ...change }] }));
+  assert.ok(!validBook({ ...data, drafts: [draft, draft] }));
+  assert.ok(!validBook({ ...data, unitScores: [7] }));
 });
